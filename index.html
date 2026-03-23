@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Create Online Case</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#eceae5;
+  --surface:#f7f6f3;
+  --white:#ffffff;
+  --border:rgba(0,0,0,0.09);
+  --border-md:rgba(0,0,0,0.15);
+  --border-focus:#2563eb;
+  --text:#181714;
+  --muted:#706c64;
+  --hint:#aca89f;
+  --accent:#2563eb;
+  --accent-bg:#eff4ff;
+  --accent-border:rgba(37,99,235,0.2);
+  --danger:#dc2626;
+  --danger-bg:#fef2f2;
+  --success:#16a34a;
+  --r:8px;
+  --r-lg:14px;
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+  --shadow:0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.05);
+}
+
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding:2rem 1rem 4rem;
+  line-height:1.5;
+}
+
+/* ── Page header ────────────────────────── */
+.page-header{
+  max-width:960px;margin:0 auto 1.75rem;
+  display:flex;align-items:flex-start;gap:1rem;
+}
+.header-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--accent);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+}
+.header-icon svg{width:22px;height:22px;}
+.header-text h1{font-size:1.5rem;font-weight:700;letter-spacing:-.025em;margin-bottom:.2rem;}
+.header-text p{font-size:.875rem;color:var(--muted);}
+
+/* ── Single card ────────────────────────── */
+.card{
+  max-width:960px;margin:0 auto;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;
+}
+.card-body{padding:2rem 2rem 1.5rem;}
+
+/* ── Section dividers inside card ───────── */
+.section{margin-bottom:2rem;}
+.section:last-child{margin-bottom:0;}
+.section-title{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--hint);margin-bottom:1rem;padding-bottom:.5rem;
+  border-bottom:1px solid var(--border);
+}
+
+/* ── Grid ───────────────────────────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem 1.5rem;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem 1.5rem;}
+@media(max-width:680px){
+  .g2,.g3,.g4{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+}
+
+/* ── Field ──────────────────────────────── */
+.field{display:flex;flex-direction:column;gap:.32rem;}
+.field label{
+  font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;gap:.3rem;
+}
+.field label .req{color:var(--danger);font-size:.8rem;line-height:1;}
+.field label .tip{
+  font-size:.65rem;font-weight:400;letter-spacing:0;text-transform:none;
+  color:var(--hint);margin-left:auto;
+}
+
+/* ── Inputs ─────────────────────────────── */
+input[type=text],select{
+  width:100%;padding:.575rem .82rem;
+  font-family:var(--font);font-size:.875rem;color:var(--text);
+  background:var(--surface);border:1px solid var(--border-md);
+  border-radius:var(--r);outline:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+  appearance:none;-webkit-appearance:none;
+}
+input[type=text]:hover,select:hover{border-color:rgba(0,0,0,.25);}
+input[type=text]:focus,select:focus{
+  border-color:var(--border-focus);
+  box-shadow:0 0 0 3px rgba(37,99,235,.13);
+  background:var(--white);
+}
+input[type=text]::placeholder{color:var(--hint);font-size:.83rem;}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .82rem center;
+  padding-right:2.3rem;cursor:pointer;
+}
+select option{background:#fff;}
+
+/* ── Searchable select ──────────────────── */
+.searchable{display:flex;flex-direction:column;}
+.s-wrap{position:relative;}
+.s-search{
+  width:100%;padding:.52rem .82rem .52rem 2.1rem;
+  font-family:var(--font);font-size:.83rem;color:var(--text);
+  background:var(--white);border:1px solid var(--border-md);
+  border-radius:var(--r) var(--r) 0 0;border-bottom:1px dashed var(--border-md);
+  outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.s-search:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(37,99,235,.13);}
+.s-icon{
+  position:absolute;left:.7rem;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;color:var(--hint);pointer-events:none;
+}
+.searchable select{
+  border-radius:0 0 var(--r) var(--r);
+  border-top:none;
+  height:110px;
+  background-image:none;
+  padding-right:.82rem;
+  cursor:pointer;
+}
+.searchable select:hover{border-color:rgba(0,0,0,.25);}
+.searchable select:focus{box-shadow:0 0 0 3px rgba(37,99,235,.13);border-color:var(--border-focus);}
+.s-count{font-size:.68rem;color:var(--hint);margin-top:.28rem;line-height:1;}
+
+/* ── Priority pills ─────────────────────── */
+.pill-group{display:flex;gap:.4rem;flex-wrap:wrap;}
+.pill{
+  padding:.38rem .85rem;border-radius:99px;font-size:.78rem;font-weight:500;
+  border:1.5px solid var(--border-md);background:var(--surface);color:var(--muted);
+  cursor:pointer;transition:all .15s;
+}
+.pill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg);}
+.pill.selected{border-color:var(--accent);background:var(--accent);color:#fff;}
+.pill.p-asap{--pc:#dc2626;}
+.pill.p-high{--pc:#d97706;}
+.pill.p-normal{--pc:#16a34a;}
+.pill.p-low{--pc:#6b7280;}
+.pill.p-none{--pc:#9ca3af;}
+.pill.p-asap.selected,.pill.p-high.selected,.pill.p-normal.selected,.pill.p-low.selected,.pill.p-none.selected{
+  background:var(--pc);border-color:var(--pc);color:#fff;
+}
+
+/* ── Origin buttons ─────────────────────── */
+.origin-group{display:flex;gap:.4rem;flex-wrap:wrap;}
+.origin-btn{
+  display:flex;align-items:center;gap:.4rem;
+  padding:.42rem .85rem;border-radius:var(--r);font-size:.78rem;font-weight:500;
+  border:1.5px solid var(--border-md);background:var(--surface);color:var(--muted);
+  cursor:pointer;transition:all .15s;
+}
+.origin-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg);}
+.origin-btn.selected{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:600;}
+.origin-btn svg{width:13px;height:13px;flex-shrink:0;}
+
+/* ── Row divider ───────────────────────── */
+.row-div{height:1px;background:var(--border);margin:1.5rem 0;}
+
+/* ── Footer ─────────────────────────────── */
+.form-footer{
+  max-width:960px;margin:1rem auto 0;
+  display:flex;align-items:center;gap:.75rem;
+  padding:1.1rem 1.5rem;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-lg);box-shadow:var(--shadow);
+}
+.req-note{font-size:.78rem;color:var(--muted);}
+.req-note span{color:var(--danger);}
+.btn-reset{
+  margin-left:auto;
+  padding:.58rem 1.25rem;font-family:var(--font);font-size:.85rem;font-weight:500;
+  background:transparent;color:var(--muted);border:1px solid var(--border-md);
+  border-radius:var(--r);cursor:pointer;transition:all .15s;
+}
+.btn-reset:hover{background:var(--bg);color:var(--text);}
+.btn-submit{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.62rem 1.75rem;font-family:var(--font);font-size:.88rem;font-weight:600;
+  background:var(--accent);color:#fff;border:none;
+  border-radius:var(--r);cursor:pointer;
+  transition:opacity .15s,transform .1s;letter-spacing:.01em;
+  box-shadow:0 1px 3px rgba(37,99,235,.35);
+}
+.btn-submit:hover{opacity:.88;}
+.btn-submit:active{transform:scale(.98);}
+.btn-submit svg{width:15px;height:15px;}
+
+/* ── Validation ─────────────────────────── */
+.field.error input[type=text],.field.error select{
+  border-color:var(--danger)!important;
+  box-shadow:0 0 0 3px rgba(220,38,38,.1)!important;
+}
+.err-msg{font-size:.72rem;color:var(--danger);margin-top:.22rem;display:none;}
+.field.error .err-msg{display:block;}
+
+/* ── Toast ──────────────────────────────── */
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  background:#1c1b18;color:#fff;
+  padding:.75rem 1.1rem;border-radius:var(--r);
+  font-size:.85rem;font-weight:500;
+  display:flex;align-items:center;gap:.6rem;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+  transform:translateY(100px);opacity:0;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  z-index:999;pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast svg{width:16px;height:16px;color:#f87171;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<!-- Page header -->
+<div class="page-header">
+  <div class="header-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+    </svg>
+  </div>
+  <div class="header-text">
+    <h1>Create Online Case</h1>
+    <p>Fill in all details below to log a new case. Fields marked <span style="color:var(--danger)">*</span> are required.</p>
+  </div>
+</div>
+
+<form id="OnLineCaseForm" method="post" action="http://e101.businessbywire.com/Dev7/app/setup/onlineleadcapture.aspx?x=ry4mddvhwgde4b2nyyhgw3pvynr29q82bwa4bkdp6sufdssuq6dwla9mp5g3kwtaam3b68q3cy3kz">
+  <!-- Hidden fields -->
+  <input type="hidden" name="debug" value="1"/>
+  <input type="hidden" name="debugEmail" value="Tyhom2490@gmail.com"/>
+  <input type="hidden" name="SuccessReturnURL" value="http://bruno-simon.com"/>
+  <input type="hidden" name="FailureReturnURL" value="http://floor796.com/#b1r1,141,532"/>
+  <input type="hidden" id="ProductName" name="ProductName" value="Abc"/>
+  <input type="hidden" id="TerritoryName" name="TerritoryName" value="Agra"/>
+  <input type="hidden" id="CasePriorityHidden" name="CasePriority" value="0"/>
+  <input type="hidden" id="CaseOriginHidden" name="CaseOrigin" value="0"/>
+
+  <!-- ═══ SINGLE CARD ═══ -->
+  <div class="card">
+    <div class="card-body">
+
+      <!-- Section: Basic Information -->
+      <div class="section">
+        <div class="section-title">Basic Information</div>
+        <div class="g4">
+          <div class="field" id="f-Subject">
+            <label for="Subject">Subject <span class="req">*</span></label>
+            <input type="text" id="Subject" name="Subject" placeholder="Brief description"/>
+            <div class="err-msg">Subject is required</div>
+          </div>
+          <div class="field">
+            <label for="Detail">Details <span class="tip">optional</span></label>
+            <input type="text" id="Detail" name="Detail" placeholder="Additional details…"/>
+          </div>
+          <div class="field" id="f-Company">
+            <label for="Company">Company <span class="req">*</span></label>
+            <input type="text" id="Company" name="Company" placeholder="Company name"/>
+            <div class="err-msg">Company is required</div>
+          </div>
+          <div class="field">
+            <label for="Contact">Contact <span class="tip">optional</span></label>
+            <input type="text" id="Contact" name="Contact" placeholder="Contact person"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-div"></div>
+
+      <!-- Section: Product & Territory -->
+      <div class="section">
+        <div class="section-title">Product &amp; Territory</div>
+        <div class="g2">
+          <div class="field">
+            <label>Product <span class="tip">type to filter 700 options</span></label>
+            <div class="searchable">
+              <div class="s-wrap">
+                <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" class="s-search" id="productSearch" placeholder="Search products…" oninput="filterSel('Product','productSearch','pCount')" autocomplete="off"/>
+              </div>
+              <select id="Product" name="Product" onchange="UpdateProductName()">
+<option value="68356">Abc</option>
+            <option value="68404">abc</option>
+            <option value="68234">AWP</option>
+            <option value="1000126">Axis Max Life FOREVER YOUNG PENSION PLAN Limited Pay</option>
+            <option value="1000129">Axis Max Life FOREVER YOUNG PENSION PLAN Limited Pay - Top up</option>
+            <option value="1000127">Axis Max Life FOREVER YOUNG PENSION PLAN Limited Pay (Premium)</option>
+            <option value="1000128">Axis Max Life FOREVER YOUNG PENSION PLAN Limited Pay (Risk)</option>
+            <option value="1000132">Axis Max Life FOREVER YOUNG PENSION PLAN Regular Pay - Top up</option>
+            <option value="1000130">Axis Max Life FOREVER YOUNG PENSION PLAN Regular Pay (Premium)</option>
+            <option value="1000131">Axis Max Life FOREVER YOUNG PENSION PLAN Regular Pay (Risk)</option>
+            <option value="1000142">Axis Max Life FOREVER YOUNG PENSION PLAN Single Pay - New Business - Premium</option>
+            <option value="1000139">Axis Max Life FOREVER YOUNG PENSION PLAN Single Pay - New Business - Risk</option>
+            <option value="1000140">Axis Max Life FOREVER YOUNG PENSION PLAN Single Pay - New Business - Top up</option>
+            <option value="1000134">Axis Max Life FOREVER YOUNG PENSION PLAN Single Pay - POS</option>
+            <option value="1000135">Axis Max Life FOREVER YOUNG PENSION PLAN Single Pay - POS - Premium</option>
+            <option value="1000136">Axis Max Life FOREVER YOUNG PENSION PLAN Single Pay - POS - Risk</option>
+            <option value="1000141">Axis Max Life FOREVER YOUNG PENSION PLAN Single Pay - POS - Top up</option>
+            <option value="1000076">Axis Max Life Mother & Child Cover Rider</option>
+            <option value="1000155">Axis Max Life Online Savings Plan Plus - Gold - Limited Pay</option>
+            <option value="1000156">Axis Max Life Online Savings Plan Plus - Gold - Limited Pay - Premium</option>
+            <option value="1000157">Axis Max Life Online Savings Plan Plus - Gold - Limited Pay - Risk</option>
+            <option value="1000158">Axis Max Life Online Savings Plan Plus - Gold - Regular Pay</option>
+            <option value="1000159">Axis Max Life Online Savings Plan Plus - Gold - Regular Pay - Premium</option>
+            <option value="1000160">Axis Max Life Online Savings Plan Plus - Gold - Regular Pay - Risk</option>
+            <option value="1000161">Axis Max Life Online Savings Plan Plus - Platinum - Limited Pay</option>
+            <option value="1000162">Axis Max Life Online Savings Plan Plus - Platinum - Limited Pay - Premium</option>
+            <option value="1000163">Axis Max Life Online Savings Plan Plus - Platinum - Limited Pay - Risk</option>
+            <option value="1000164">Axis Max Life Online Savings Plan Plus - Platinum - Regular Pay</option>
+            <option value="1000165">Axis Max Life Online Savings Plan Plus - Platinum - Regular Pay - Premium</option>
+            <option value="1000166">Axis Max Life Online Savings Plan Plus - Platinum - Regular Pay - Risk</option>
+            <option value="1000167">Axis Max Life Online Savings Plan Plus - Titanium - Limited Pay</option>
+            <option value="1000146">Axis Max Life Online Savings Plan Plus - Wealth - Limited Pay</option>
+            <option value="1000147">Axis Max Life Online Savings Plan Plus - Wealth - Limited Pay - Premium</option>
+            <option value="1000168">Axis Max Life Online Savings Plan Plus - Wealth - Limited Pay - Risk</option>
+            <option value="1000149">Axis Max Life Online Savings Plan Plus - Wealth - Regular Pay</option>
+            <option value="1000150">Axis Max Life Online Savings Plan Plus - Wealth - Regular Pay - Premium</option>
+            <option value="1000169">Axis Max Life Online Savings Plan Plus - Wealth - Regular Pay - Risk</option>
+            <option value="1000143">Axis Max Life Online Savings Plan Plus - Wealth - Single Pay</option>
+            <option value="1000144">Axis Max Life Online Savings Plan Plus - Wealth - Single Pay - Premium</option>
+            <option value="1000145">Axis Max Life Online Savings Plan Plus - Wealth - Single Pay - Risk</option>
+            <option value="1000152">Axis Max Life Online Savings Plan Plus - Whole Life Wealth-Limited Pay</option>
+            <option value="1000153">Axis Max Life Online Savings Plan Plus - Whole Life Wealth-Limited Pay-Premium</option>
+            <option value="1000154">Axis Max Life Online Savings Plan Plus - Whole Life Wealth-Limited Pay-Risk</option>
+            <option value="1000133">Axis Max Life PARTNER CARE RIDER</option>
+            <option value="1000031">Axis Max Life Smart Term Plan Plus - Early ROP with Extended Cover - Limited Pay</option>
+            <option value="1000034">Axis Max Life Smart Term Plan Plus - Early ROP with Extended Cover - Limited Pay-HC</option>
+            <option value="1000032">Axis Max Life Smart Term Plan Plus - Early ROP with Extended Cover - Pay till 60</option>
+            <option value="1000035">Axis Max Life Smart Term Plan Plus - Early ROP with Extended Cover - Pay till 60-HC</option>
+            <option value="1000030">Axis Max Life Smart Term Plan Plus - Early ROP with Extended Cover - Single Pay</option>
+            <option value="1000033">Axis Max Life Smart Term Plan Plus - Early ROP with Extended Cover - Single Pay-HC</option>
+            <option value="1000058">Axis Max Life Smart Term Plan Plus - Income Protection Cover - Limited Pay</option>
+            <option value="1000062">Axis Max Life Smart Term Plan Plus - Income Protection Cover - Limited Pay - HC</option>
+            <option value="1000059">Axis Max Life Smart Term Plan Plus - Income Protection Cover - Pay till 60</option>
+            <option value="1000063">Axis Max Life Smart Term Plan Plus - Income Protection Cover - Pay till 60 - HC</option>
+            <option value="1000057">Axis Max Life Smart Term Plan Plus - Income Protection Cover - Regular Pay</option>
+            <option value="1000061">Axis Max Life Smart Term Plan Plus - Income Protection Cover - Regular Pay - HC</option>
+            <option value="1000056">Axis Max Life Smart Term Plan Plus - Income Protection Cover - Single Pay</option>
+            <option value="1000060">Axis Max Life Smart Term Plan Plus - Income Protection Cover - Single Pay - HC</option>
+            <option value="1000028">Axis Max Life Smart Term Plan Plus - Rebalancing Cover - Limited Pay</option>
+            <option value="1000029">Axis Max Life Smart Term Plan Plus - Rebalancing Cover - Pay till 60</option>
+            <option value="1000027">Axis Max Life Smart Term Plan Plus - Rebalancing Cover - Regular Pay</option>
+            <option value="1000026">Axis Max Life Smart Term Plan Plus - Rebalancing Cover - Single Pay</option>
+            <option value="1000020">Axis Max Life Smart Term Plan Plus - Regular Cover - Limited Pay</option>
+            <option value="1000024">Axis Max Life Smart Term Plan Plus - Regular Cover - Limited Pay - HC</option>
+            <option value="1000066">Axis Max Life Smart Term Plan Plus - Regular Cover - Limited Pay - POS</option>
+            <option value="1000070">Axis Max Life Smart Term Plan Plus - Regular Cover - Limited Pay - POS-HC</option>
+            <option value="1000021">Axis Max Life Smart Term Plan Plus - Regular Cover - Pay till 60</option>
+            <option value="1000025">Axis Max Life Smart Term Plan Plus - Regular Cover - Pay till 60 - HC</option>
+            <option value="1000067">Axis Max Life Smart Term Plan Plus - Regular Cover - Pay till 60 - POS</option>
+            <option value="1000071">Axis Max Life Smart Term Plan Plus - Regular Cover - Pay till 60 - POS-HC</option>
+            <option value="1000019">Axis Max Life Smart Term Plan Plus - Regular Cover - Regular Pay</option>
+            <option value="1000023">Axis Max Life Smart Term Plan Plus - Regular Cover - Regular Pay - HC</option>
+            <option value="1000065">Axis Max Life Smart Term Plan Plus - Regular Cover - Regular Pay - POS</option>
+            <option value="1000069">Axis Max Life Smart Term Plan Plus - Regular Cover - Regular Pay - POS-HC</option>
+            <option value="1000018">Axis Max Life Smart Term Plan Plus - Regular Cover - Single Pay</option>
+            <option value="1000022">Axis Max Life Smart Term Plan Plus - Regular Cover - Single Pay - HC</option>
+            <option value="1000064">Axis Max Life Smart Term Plan Plus - Regular Cover - Single Pay - POS</option>
+            <option value="1000068">Axis Max Life Smart Term Plan Plus - Regular Cover - Single Pay - POS-HC</option>
+            <option value="1000044">Axis Max Life Smart Term Plan Plus - Return of Premium - Limited Pay</option>
+            <option value="1000048">Axis Max Life Smart Term Plan Plus - Return of Premium - Limited Pay - HC</option>
+            <option value="1000074">Axis Max Life Smart Term Plan Plus - Return of Premium - Limited Pay - POS</option>
+            <option value="1000045">Axis Max Life Smart Term Plan Plus - Return of Premium - Pay till 60</option>
+            <option value="1000049">Axis Max Life Smart Term Plan Plus - Return of Premium - Pay till 60 - HC</option>
+            <option value="1000075">Axis Max Life Smart Term Plan Plus - Return of Premium - Pay till 60 - POS</option>
+            <option value="1000043">Axis Max Life Smart Term Plan Plus - Return of Premium - Regular Pay</option>
+            <option value="1000047">Axis Max Life Smart Term Plan Plus - Return of Premium - Regular Pay - HC</option>
+            <option value="1000073">Axis Max Life Smart Term Plan Plus - Return of Premium - Regular Pay - POS</option>
+            <option value="1000042">Axis Max Life Smart Term Plan Plus - Return of Premium - Single Pay</option>
+            <option value="1000046">Axis Max Life Smart Term Plan Plus - Return of Premium - Single Pay - HC</option>
+            <option value="1000072">Axis Max Life Smart Term Plan Plus - Return of Premium - Single Pay - POS</option>
+            <option value="1000037">Axis Max Life Smart Term Plan Plus - Smart cover - Limited Pay</option>
+            <option value="1000040">Axis Max Life Smart Term Plan Plus - Smart cover - Limited Pay - HC</option>
+            <option value="1000038">Axis Max Life Smart Term Plan Plus - Smart cover - Pay till 60</option>
+            <option value="1000041">Axis Max Life Smart Term Plan Plus - Smart cover - Pay till 60 - HC</option>
+            <option value="1000036">Axis Max Life Smart Term Plan Plus - Smart cover - Single Pay</option>
+            <option value="1000039">Axis Max Life Smart Term Plan Plus - Smart cover - Single Pay - HC</option>
+            <option value="1000051">Axis Max Life Smart Term Plan Plus - Whole Life Cover - Limited Pay</option>
+            <option value="1000054">Axis Max Life Smart Term Plan Plus - Whole Life Cover - Limited Pay - HC</option>
+            <option value="1000052">Axis Max Life Smart Term Plan Plus - Whole Life Cover - Pay till 60</option>
+            <option value="1000055">Axis Max Life Smart Term Plan Plus - Whole Life Cover - Pay till 60 - HC</option>
+            <option value="1000050">Axis Max Life Smart Term Plan Plus - Whole Life Cover - Single Pay</option>
+            <option value="1000053">Axis Max Life Smart Term Plan Plus - Whole Life Cover - Single Pay - HC</option>
+            <option value="1000089">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Wealth Ltd</option>
+            <option value="1000090">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Wealth Ltd-Premium</option>
+            <option value="1000091">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Wealth Ltd-Risk</option>
+            <option value="1000092">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Wealth Reg</option>
+            <option value="1000093">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Wealth Reg-Premium</option>
+            <option value="1000094">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Wealth Reg-Risk</option>
+            <option value="1000095">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Whole Life</option>
+            <option value="1000096">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Whole Life-Premium</option>
+            <option value="1000097">Axis Max Life Smart Term with Additional Returns ULIP-3D LS-Whole Life-Risk</option>
+            <option value="1000080">Axis Max Life Smart Term with Additional Returns ULIP-LS-Wealth Ltd</option>
+            <option value="1000098">Axis Max Life Smart Term with Additional Returns ULIP-LS-Wealth Ltd-Premium</option>
+            <option value="1000082">Axis Max Life Smart Term with Additional Returns ULIP-LS-Wealth Ltd-Risk</option>
+            <option value="1000083">Axis Max Life Smart Term with Additional Returns ULIP-LS-Wealth Reg</option>
+            <option value="1000084">Axis Max Life Smart Term with Additional Returns ULIP-LS-Wealth Reg-Premium</option>
+            <option value="1000085">Axis Max Life Smart Term with Additional Returns ULIP-LS-Wealth Reg-Risk</option>
+            <option value="1000086">Axis Max Life Smart Term with Additional Returns ULIP-LS-Whole Life</option>
+            <option value="1000087">Axis Max Life Smart Term with Additional Returns ULIP-LS-Whole Life-Premium</option>
+            <option value="1000088">Axis Max Life Smart Term with Additional Returns ULIP-LS-Whole Life-Risk</option>
+            <option value="1000104">Axis Max Life Smart VIBE Plan - Future Wealth - Limited Pay - PCB</option>
+            <option value="1000120">Axis Max Life Smart VIBE Plan - Future Wealth - Limited Pay - PCB - HB</option>
+            <option value="1000112">Axis Max Life Smart VIBE Plan - Future Wealth - Limited Pay - PCB - POS</option>
+            <option value="1000103">Axis Max Life Smart VIBE Plan - Future Wealth - Regular</option>
+            <option value="1000119">Axis Max Life Smart VIBE Plan - Future Wealth - Regular - HB</option>
+            <option value="1000111">Axis Max Life Smart VIBE Plan - Future Wealth - Regular - POS</option>
+            <option value="1000105">Axis Max Life Smart VIBE Plan - Future Wealth - Regular Pay - PCB</option>
+            <option value="1000121">Axis Max Life Smart VIBE Plan - Future Wealth - Regular Pay - PCB - HB</option>
+            <option value="1000113">Axis Max Life Smart VIBE Plan - Future Wealth - Regular Pay - PCB - POS</option>
+            <option value="1000101">Axis Max Life Smart VIBE Plan - Insta Wealth - Limited - PCB</option>
+            <option value="1000117">Axis Max Life Smart VIBE Plan - Insta Wealth - Limited - PCB - HB</option>
+            <option value="1000109">Axis Max Life Smart VIBE Plan - Insta Wealth - Limited - PCB - POS</option>
+            <option value="1000100">Axis Max Life Smart VIBE Plan - Insta Wealth - Limited Pay</option>
+            <option value="1000116">Axis Max Life Smart VIBE Plan - Insta Wealth - Limited Pay - HB</option>
+            <option value="1000108">Axis Max Life Smart VIBE Plan - Insta Wealth - Limited Pay - POS</option>
+            <option value="1000106">Axis Max Life Smart VIBE Plan - Insta Wealth Booster - Limited Pay</option>
+            <option value="1000122">Axis Max Life Smart VIBE Plan - Insta Wealth Booster - Limited Pay - HB</option>
+            <option value="1000107">Axis Max Life Smart VIBE Plan - Insta Wealth Booster - Limited Pay - PCB</option>
+            <option value="1000123">Axis Max Life Smart VIBE Plan - Insta Wealth Booster - Limited Pay - PCB - HB</option>
+            <option value="1000115">Axis Max Life Smart VIBE Plan - Insta Wealth Booster - Limited Pay - PCB - POS</option>
+            <option value="1000114">Axis Max Life Smart VIBE Plan - Insta Wealth Booster - Limited Pay - POS</option>
+            <option value="1000124">Axis Max Life Smart VIBE Plan - PCB Rider</option>
+            <option value="1000102">Axis Max Life Smart VIBE Plan-Future Wealth - Limited</option>
+            <option value="1000118">Axis Max Life Smart VIBE Plan-Future Wealth - Limited - HB</option>
+            <option value="1000110">Axis Max Life Smart VIBE Plan-Future Wealth - Limited - POS</option>
+            <option value="67920">Child Plan</option>
+            <option value="67923">Child Plan</option>
+            <option value="68238">CIP</option>
+            <option value="12">Fast Track Super</option>
+            <option value="68235">FGEP</option>
+            <option value="68242">FTS</option>
+            <option value="68244">FYPP</option>
+            <option value="68221">GIP</option>
+            <option value="68237">GIP</option>
+            <option value="67913">Group Business</option>
+            <option value="67924">Growth Plan</option>
+            <option value="68245">LLIS</option>
+            <option value="68236">LPPS</option>
+            <option value="68240">LTIS</option>
+            <option value="68009">Max Life 10 Yr Level Term Policy</option>
+            <option value="68010">Max Life 10 Yr Single Premium Level Term Policy</option>
+            <option value="68011">Max Life 15 Yr Level Term Policy</option>
+            <option value="68012">Max Life 15 Yr Single Premium Level Term Policy</option>
+            <option value="67948">Max Life 20 Year Endowment Plan</option>
+            <option value="67954">Max Life 20 Year Endowment Plan - GTMS</option>
+            <option value="67952">Max Life 20 Year Endowment Plan - ND</option>
+            <option value="67953">Max Life 20 Year Endowment Plan (Employee)</option>
+            <option value="68013">Max Life 20 Yr Level Term Policy</option>
+            <option value="68014">Max Life 20 Yr Single Premium Level Term Policy</option>
+            <option value="68015">Max Life 25 Yr Level Term Policy</option>
+            <option value="68016">Max Life 25 Yr Single Premium Level Term Policy</option>
+            <option value="68006">Max Life 5 Year Renewable and Convertible Term Plan</option>
+            <option value="68007">Max Life 5 Year Renewable and Convertible Term Plan (Employee)</option>
+            <option value="68005">Max Life 5 Yr Level Term Policy</option>
+            <option value="68008">Max Life 5 Yr Single Premium Level Term Policy</option>
+            <option value="68322">Max Life Accelerated Critical Illness Benefit-LEVEL</option>
+            <option value="68484">Max Life Accidental Cover Option</option>
+            <option value="68180">Max Life Accidental Death and Dismemberment Rider</option>
+            <option value="68335">Max Life Accidental Death and Dismemberment Rider - Limited Pay</option>
+            <option value="68657">Max Life Accidental Death Benefit Limited NROP UL Rider</option>
+            <option value="68637">Max Life Accidental Death Benefit Limited Pay NROP Rider</option>
+            <option value="68647">Max Life Accidental Death Benefit Limited Pay ROP Rider</option>
+            <option value="68666">Max Life Accidental Death Benefit Limited ROP UL Rider</option>
+            <option value="68323">Max Life Accidental Death Benefit Option</option>
+            <option value="68653">Max Life Accidental Death Benefit Regular NROP UL Rider</option>
+            <option value="68633">Max Life Accidental Death Benefit Regular Pay NROP Rider</option>
+            <option value="68643">Max Life Accidental Death Benefit Regular Pay ROP Rider</option>
+            <option value="68663">Max Life Accidental Death Benefit Regular ROP UL Rider</option>
+            <option value="68650">Max Life Accidental Death Benefit Single NROP UL Rider</option>
+            <option value="68630">Max Life Accidental Death Benefit Single Pay NROP Rider</option>
+            <option value="68640">Max Life Accidental Death Benefit Single Pay ROP Rider</option>
+            <option value="68660">Max Life Accidental Death Benefit Single ROP UL Rider</option>
+            <option value="68658">Max Life Accidental Total and Permanent Disability Limited NROP UL Rider</option>
+            <option value="68638">Max Life Accidental Total and Permanent Disability Limited Pay NROP Rider</option>
+            <option value="68648">Max Life Accidental Total and Permanent Disability Limited Pay ROP Rider</option>
+            <option value="68667">Max Life Accidental Total and Permanent Disability Limited ROP UL Rider</option>
+            <option value="68654">Max Life Accidental Total and Permanent Disability Regular NROP UL Rider</option>
+            <option value="68634">Max Life Accidental Total and Permanent Disability Regular Pay NROP Rider</option>
+            <option value="68644">Max Life Accidental Total and Permanent Disability Regular Pay ROP Rider</option>
+            <option value="68664">Max Life Accidental Total and Permanent Disability Regular ROP UL Rider</option>
+            <option value="68651">Max Life Accidental Total and Permanent Disability Single NROP UL Rider</option>
+            <option value="68631">Max Life Accidental Total and Permanent Disability Single Pay NROP Rider</option>
+            <option value="68641">Max Life Accidental Total and Permanent Disability Single Pay ROP Rider</option>
+            <option value="68661">Max Life Accidental Total and Permanent Disability Single ROP UL Rider</option>
+            <option value="68056">Max Life Amsure Magic Builder ( Fund Coverage)</option>
+            <option value="68144">Max Life Assured Wealth Plan</option>
+            <option value="68264">Max Life Assured Wealth Plan Limited Pay</option>
+            <option value="32">Max Life Cancer Insurance Plan</option>
+            <option value="68136">Max Life Cancer Insurance Plan</option>
+            <option value="68057">Max Life Capital Builder ( Unit Linked Investment Plan -15 Year Term )</option>
+            <option value="68058">Max Life Capital Builder ( Unit Linked Investment Plan -20 Year Term )</option>
+            <option value="67947">Max Life Children Endowment to Age 18(Single Premium)</option>
+            <option value="67957">Max Life Children Endowment to Age 24(Single Premium)</option>
+            <option value="68025">Max Life College Money Back Plan</option>
+            <option value="68501">Max Life Critical Illness and Disability Rider - Limited</option>
+            <option value="68348">Max Life Critical Illness and Disability Rider – Limited</option>
+            <option value="68505">Max Life Critical Illness and Disability Rider - Regular</option>
+            <option value="68477">Max Life Critical Illness and Disability Rider - Regular</option>
+            <option value="68500">Max Life Critical Illness Benefit rider Limited  - Platinum</option>
+            <option value="68499">Max Life Critical Illness Benefit rider Limited - Gold</option>
+            <option value="68344">Max Life Critical Illness Benefit rider Limited – Gold</option>
+            <option value="68347">Max Life Critical Illness Benefit rider Limited - Gold Plus</option>
+            <option value="68506">Max Life Critical Illness Benefit rider Limited - Gold Plus</option>
+            <option value="68351">Max Life Critical Illness Benefit rider Limited – Platinum</option>
+            <option value="68352">Max Life Critical Illness Benefit rider Limited - Platinum Plus</option>
+            <option value="68507">Max Life Critical Illness Benefit rider Limited - Platinum Plus</option>
+            <option value="68498">Max Life Critical Illness Benefit rider Regular  - Platinum</option>
+            <option value="68502">Max Life Critical Illness Benefit rider Regular - Gold</option>
+            <option value="68476">Max Life Critical Illness Benefit rider Regular - Gold</option>
+            <option value="68475">Max Life Critical Illness Benefit rider Regular - Gold Plus</option>
+            <option value="68503">Max Life Critical Illness Benefit rider Regular - Gold Plus</option>
+            <option value="68479">Max Life Critical Illness Benefit rider Regular - Platinum</option>
+            <option value="68478">Max Life Critical Illness Benefit rider Regular - Platinum Plus</option>
+            <option value="68504">Max Life Critical Illness Benefit rider Regular - Platinum Plus</option>
+            <option value="67932">Max Life Deferred Annuity Regular Premium</option>
+            <option value="67933">Max Life Deferred Annuity Single Premium</option>
+            <option value="68139">Max Life Dread Disease Rider (Par)</option>
+            <option value="68019">Max Life Easy Term To Age 60</option>
+            <option value="68020">Max Life Easy Term To Age 60 (new)</option>
+            <option value="67946">Max Life Endowment to Age 18</option>
+            <option value="67955">Max Life Endowment to Age 24</option>
+            <option value="67962">Max Life Endowment to Age 60</option>
+            <option value="67963">Max Life Endowment to Age 60 - GTMS</option>
+            <option value="68042">Max Life Fast Track (10 Pay)</option>
+            <option value="68043">Max Life Fast Track (5 Pay)</option>
+            <option value="68044">Max Life Fast Track (Single Pay)</option>
+            <option value="68028">Max Life Fast Track Super (5 Pay)</option>
+            <option value="68029">Max Life Fast Track Super (Single Pay)</option>
+            <option value="68027">Max Life Fast Track Super Regular Pay</option>
+            <option value="68039">Max Life Flexi Fortune (10 Pay)</option>
+            <option value="68040">Max Life Flexi Fortune (15 Pay)</option>
+            <option value="68041">Max Life Flexi Fortune (5 Pay)</option>
+            <option value="68276">Max Life Flexi Invest Plus (Limited Pay)</option>
+            <option value="68279">Max Life Flexi Invest Plus (Regular Pay)</option>
+            <option value="68273">Max Life Flexi Invest Plus (Single Pay)</option>
+            <option value="68277">Max Life Flexi Invest Plus Premium (Limited Pay)</option>
+            <option value="68280">Max Life Flexi Invest Plus Premium (Regular Pay)</option>
+            <option value="68274">Max Life Flexi Invest Plus Premium (Single Pay)</option>
+            <option value="68283">Max Life Flexi Invest Plus Premium_Whole Life (Limited Pay)</option>
+            <option value="68278">Max Life Flexi Invest Plus Risk (Limited Pay)</option>
+            <option value="68281">Max Life Flexi Invest Plus Risk (Regular Pay)</option>
+            <option value="68275">Max Life Flexi Invest Plus Risk (Single Pay)</option>
+            <option value="68284">Max Life Flexi Invest Plus Risk_Whole Life (Limited Pay)</option>
+            <option value="68282">Max Life Flexi Invest Plus_Whole Life (Limited Pay)</option>
+            <option value="68447">Max Life Flexi Wealth Advantage - Online (Limited Pay)</option>
+            <option value="68450">Max Life Flexi Wealth Advantage - Online (Regular Pay)</option>
+            <option value="68444">Max Life Flexi Wealth Advantage - Online (Single Pay)</option>
+            <option value="68443">Max Life Flexi Wealth Advantage - Online Test</option>
+            <option value="68453">Max Life Flexi Wealth Advantage - Whole Life - Online (Limited Pay)</option>
+            <option value="68392">Max Life Flexi Wealth Advantage - Whole Life (Limited Pay)</option>
+            <option value="68379">Max Life Flexi Wealth Advantage (Limited Pay)</option>
+            <option value="68389">Max Life Flexi Wealth Advantage (Regular Pay)</option>
+            <option value="68376">Max Life Flexi Wealth Advantage (Single Pay)</option>
+            <option value="68448">Max Life Flexi Wealth Advantage Premium - Online (Limited Pay)</option>
+            <option value="68451">Max Life Flexi Wealth Advantage Premium - Online (Regular Pay)</option>
+            <option value="68445">Max Life Flexi Wealth Advantage Premium - Online (Single Pay)</option>
+            <option value="68454">Max Life Flexi Wealth Advantage Premium - Whole Life - Online (Limited Pay)</option>
+            <option value="68442">Max Life Flexi Wealth Advantage Premium - Whole Life - Test</option>
+            <option value="68398">Max Life Flexi Wealth Advantage Premium - Whole Life (Limited Pay)</option>
+            <option value="68386">Max Life Flexi Wealth Advantage Premium (Limited Pay)</option>
+            <option value="68390">Max Life Flexi Wealth Advantage Premium (Regular Pay)</option>
+            <option value="68377">Max Life Flexi Wealth Advantage Premium (Single Pay)</option>
+            <option value="68449">Max Life Flexi Wealth Advantage Risk - Online (Limited Pay)</option>
+            <option value="68452">Max Life Flexi Wealth Advantage Risk - Online (Regular Pay)</option>
+            <option value="68446">Max Life Flexi Wealth Advantage Risk - Online (Single Pay)</option>
+            <option value="68455">Max Life Flexi Wealth Advantage Risk - Whole Life - Online (Limited Pay)</option>
+            <option value="68437">Max Life Flexi Wealth Advantage Risk - Whole Life - Online New</option>
+            <option value="68399">Max Life Flexi Wealth Advantage Risk - Whole Life (Limited Pay)</option>
+            <option value="68388">Max Life Flexi Wealth Advantage Risk (Limited Pay)</option>
+            <option value="68391">Max Life Flexi Wealth Advantage Risk (Regular Pay)</option>
+            <option value="68378">Max Life Flexi Wealth Advantage Risk (Single Pay)</option>
+            <option value="11">Max Life Forever Young Pension Plan</option>
+            <option value="68084">Max Life FOREVER YOUNG PENSION PLAN Regular Pay</option>
+            <option value="68085">Max Life FOREVER YOUNG PENSION PLAN Single Pay - New Business</option>
+            <option value="68096">Max Life Fortune Builder</option>
+            <option value="68095">Max Life Fortune Builder (Indexed)</option>
+            <option value="68124">Max Life Future Genius Education Plan 8 Pay</option>
+            <option value="68129">Max Life Future Genius Education Plan Limited Pay</option>
+            <option value="67965">Max Life Future Secure</option>
+            <option value="67966">Max Life Future Secure 2</option>
+            <option value="68001">Max Life Guaranteed Income Plan 12 pay</option>
+            <option value="68002">Max Life Guaranteed Income Plan 6 pay</option>
+            <option value="68137">Max Life Guaranteed Income Plan(12 Pay)_NEW</option>
+            <option value="68138">Max Life Guaranteed Income Plan(6 Pay)_NEW</option>
+            <option value="67976">Max Life Guaranteed Lifetime Income Plan</option>
+            <option value="67986">Max Life Guaranteed Lifetime Income Plan - Joint Life</option>
+            <option value="67988">Max Life Guaranteed Lifetime Income Plan - Joint Life - ROP</option>
+            <option value="67989">Max Life Guaranteed Lifetime Income Plan - Joint Life - ROP(Commission)</option>
+            <option value="67987">Max Life Guaranteed Lifetime Income Plan - Joint Life (Commission)</option>
+            <option value="68512">Max Life Guaranteed Lifetime Income Plan - Joint Life DA - Non Single Pay</option>
+            <option value="68514">Max Life Guaranteed Lifetime Income Plan - Joint Life DA (Comm) - Non Single Pay</option>
+            <option value="67990">Max Life Guaranteed Lifetime Income Plan - ROP</option>
+            <option value="67991">Max Life Guaranteed Lifetime Income Plan - ROP (Comm)</option>
+            <option value="68511">Max Life Guaranteed Lifetime Income Plan - Single Life DA - Non Single Pay</option>
+            <option value="68513">Max Life Guaranteed Lifetime Income Plan - Single Life DA (Comm) - Non Single Pay</option>
+            <option value="67981">Max Life Guaranteed Lifetime Income Plan (Comm)</option>
+            <option value="68510">Max Life Guaranteed Lifetime Income Plan-Single Life IA - ROP POS</option>
+            <option value="68003">Max Life Guaranteed Monthly Income (11 pay)</option>
+            <option value="68004">Max Life Guaranteed Monthly Income Plan (6 pay)</option>
+            <option value="67977">Max Life Immediate Annuity 10 Plus Life</option>
+            <option value="67982">Max Life Immediate Annuity 10 Plus Life (Commission)</option>
+            <option value="67978">Max Life Immediate Annuity 15 Plus Life</option>
+            <option value="67983">Max Life Immediate Annuity 15 Plus Life (Commission)</option>
+            <option value="67979">Max Life Immediate Annuity 20 Plus Life</option>
+            <option value="67984">Max Life Immediate Annuity 20 Plus Life (Commission)</option>
+            <option value="67980">Max Life Immediate Annuity 5 Plus Life</option>
+            <option value="67985">Max Life Immediate Annuity 5 Plus Life (Commission)</option>
+            <option value="68018">Max Life Level Term to Age 60 Policy</option>
+            <option value="67969">Max Life Life Gain</option>
+            <option value="67950">Max Life Life Gain Plus 20 Yr 10 Pay</option>
+            <option value="67949">Max Life Life Gain Plus 20 Yr 6 Pay</option>
+            <option value="67951">Max Life Life Gain Plus 20 Yr 6 Pay - GTMS</option>
+            <option value="67959">Max Life Life Gain Plus 25 Yr 10 Pay</option>
+            <option value="67960">Max Life Life Gain Plus 25 Yr 15 Pay</option>
+            <option value="67958">Max Life Life Gain Plus 25 Yr 6 Pay</option>
+            <option value="67961">Max Life Life Gain Plus 25 Yr 6 Pay - GTMS</option>
+            <option value="67970">Max Life Life Gain Premier 15 Yr 6 Pay</option>
+            <option value="67971">Max Life Life Gain Premier 15 Yr 8 Pay</option>
+            <option value="68125">Max Life Life Gain Premier 20 Yr 10 Pay</option>
+            <option value="68130">Max Life Life Gain Premier 20 Yr 6 Pay</option>
+            <option value="67972">Max Life Life Gain Premier 20 Yr 8 Pay</option>
+            <option value="68118">Max Life Life Gain Premier 25 Yr 12 Pay</option>
+            <option value="67964">Max Life Life Gain to Age 60</option>
+            <option value="67917">Max Life Life Line - Wellness Plus</option>
+            <option value="68061">Max Life Life Maker Gold</option>
+            <option value="68062">Max Life Life Maker Platinum</option>
+            <option value="68070">Max Life Life Maker Premium Unit Linked Investment 20 Yr.10 Pay Plan</option>
+            <option value="68071">Max Life Life Maker Premium Unit Linked Investment 30 Yr.15 Pay Plan</option>
+            <option value="68072">Max Life Life Maker Premium Unit Linked Investment Plan</option>
+            <option value="68121">Max Life Life Maker PremiumBase Plan</option>
+            <option value="68059">Max Life Life Maker Unit Linked Investment Plan</option>
+            <option value="68127">Max Life Life Maker Unit Linked Investment Plan -  Risk Element 2</option>
+            <option value="68060">Max Life Life Maker Unit Linked Investment Plan 2</option>
+            <option value="68075">Max Life Life Maker Unit Linked Pension Plan</option>
+            <option value="68081">Max Life Life Maker Unit Linked Pension Plan 2</option>
+            <option value="68076">Max Life Life Maker Unit Linked Pension Plan 2007</option>
+            <option value="67997">Max Life Life Perfect Partner Super - 10 Pay</option>
+            <option value="67998">Max Life Life Perfect Partner Super - 15 Pay</option>
+            <option value="67999">Max Life Life Perfect Partner Super - 20 Pay</option>
+            <option value="67996">Max Life Life Perfect Partner Super - 7 Pay</option>
+            <option value="68035">Max Life Max Amsure Secure Returns Builder ULIP - Increasing - Simplified - New</option>
+            <option value="68030">Max Life Max Amsure Secure Returns Builder ULIP - Increasing - Standard</option>
+            <option value="68031">Max Life Max Amsure Secure Returns Builder ULIP - Increasing - Standard - New</option>
+            <option value="68034">Max Life Max Amsure Secure Returns Builder ULIP - Increasing- Simplified</option>
+            <option value="68036">Max Life Max Amsure Secure Returns Builder ULIP - Level - Simplified</option>
+            <option value="68037">Max Life Max Amsure Secure Returns Builder ULIP - Level - Simplified - New</option>
+            <option value="68033">Max Life Max Amsure Secure Returns Builder ULIP - Level - Standard - New</option>
+            <option value="68032">Max Life Max Amsure Secure Returns Builder ULIP-Level-Standard</option>
+            <option value="68126">Max Life Max Vijay Heera</option>
+            <option value="68134">Max Life Max Vijay Rajat</option>
+            <option value="68128">Max Life Max Vijay Swarna</option>
+            <option value="68119">Max Life Maxis Super 7 Pay</option>
+            <option value="68135">Max Life Monthly Income Advantage Plan - 12 Pay</option>
+            <option value="68133">Max Life Monthly Income Advantage Plan - 15 Pay</option>
+            <option value="68158">Max Life Online Saving FOP Child Solution</option>
+            <option value="68146">Max Life Online Savings Plan Child Solution_CO</option>
+            <option value="68169">Max Life Online Savings Plan Child Solution_CO</option>
+            <option value="68147">Max Life Online Savings Plan Child Solution_CO Premium</option>
+            <option value="68148">Max Life Online Savings Plan Child Solution_CO Risk</option>
+            <option value="68152">Max Life Online Savings Plan Child Solution_NC</option>
+            <option value="68171">Max Life Online Savings Plan Child Solution_NC</option>
+            <option value="68153">Max Life Online Savings Plan Child Solution_NC Premium</option>
+            <option value="68154">Max Life Online Savings Plan Child Solution_NC Risk</option>
+            <option value="68149">Max Life Online Savings Plan Wealth Solution_CO</option>
+            <option value="68168">Max Life Online Savings Plan Wealth Solution_CO</option>
+            <option value="68150">Max Life Online Savings Plan Wealth Solution_CO Premium</option>
+            <option value="68151">Max Life Online Savings Plan Wealth Solution_CO Risk</option>
+            <option value="68155">Max Life Online Savings Plan Wealth Solution_NC</option>
+            <option value="68170">Max Life Online Savings Plan Wealth Solution_NC</option>
+            <option value="68156">Max Life Online Savings Plan Wealth Solution_NC Premium</option>
+            <option value="68157">Max Life Online Savings Plan Wealth Solution_NC Risk</option>
+            <option value="9">Max Life Online Term Plan - Sum Assured</option>
+            <option value="7">Max Life Online Term Plan - Sum Assured plus Increasing Monthly Income</option>
+            <option value="8">Max Life Online Term Plan - Sum Assured plus Level Monthly Income</option>
+            <option value="16">Max Life Online Term Plan Plus - Sum Assured</option>
+            <option value="14">Max Life Online Term Plan Plus - Sum Assured plus Increasing Monthly Income</option>
+            <option value="15">Max Life Online Term Plan Plus - Sum Assured plus Level Monthly Income</option>
+            <option value="68265">Max Life Online Term Plan Plus Limited Pay CO</option>
+            <option value="68269">Max Life Online Term Plan Plus Limited Pay CO New</option>
+            <option value="68266">Max Life Online Term Plan Plus Limited Pay NC</option>
+            <option value="68270">Max Life Online Term Plan Plus Limited Pay NC New</option>
+            <option value="44">Max Life Online Term Plan Plus_60_CO</option>
+            <option value="46">Max Life Online Term Plan Plus_60_NC</option>
+            <option value="41">Max Life Online Term Plan Plus_CO_New</option>
+            <option value="45">Max Life Online Term Plan Plus_NC_New</option>
+            <option value="68268">Max Life Online Term Plus Plan</option>
+            <option value="68143">Max Life Option to Participate in Progressive Bonus</option>
+            <option value="68635">Max Life Payor Benefit Regular Pay NROP Rider</option>
+            <option value="68655">Max Life Payor Benefit Regular Pay NROP Rider</option>
+            <option value="68645">Max Life Payor Benefit Regular Pay ROP Rider</option>
+            <option value="68183">Max Life Payor Rider (WOP Plus)</option>
+            <option value="68324">Max Life Payor Rider (WOP Plus)</option>
+            <option value="68353">Max Life Payor Rider (WOP Plus)_NC</option>
+            <option value="68326">Max Life Payor Rider (WOP Plus)_Online</option>
+            <option value="68023">Max Life Platinum Protect</option>
+            <option value="68123">Max Life Platinum Wealth (Single Pay)</option>
+            <option value="68047">Max Life Platinum Wealth Plan</option>
+            <option value="68122">Max Life Platinum Wealth Regular Pay</option>
+            <option value="68538">Max Life Policy Continuance Benefit (Non-Par)</option>
+            <option value="68343">Max Life Policy Continuance Benefit (Par)</option>
+            <option value="68145">Max Life POS Guaranteed Benefit Plan</option>
+            <option value="68141">Max Life Pr Driven ADB Rider</option>
+            <option value="68622">Max Life Retirement Guaranteed Pension Plan - JL IA - Increasing Annuity - ROP</option>
+            <option value="68618">Max Life Retirement Guaranteed Pension Plan - JL IA - x% of Annuity</option>
+            <option value="68619">Max Life Retirement Guaranteed Pension Plan - JL IA - x% of Annuity - ROP</option>
+            <option value="68623">Max Life Retirement Guaranteed Pension Plan - JL IA-Block Increase Annuity-ROP</option>
+            <option value="68611">Max Life Retirement Guaranteed Pension Plan - Joint Life DA - Non Single Pay</option>
+            <option value="68617">Max Life Retirement Guaranteed Pension Plan - Joint Life DA-Non Single Pay-ROP</option>
+            <option value="68610">Max Life Retirement Guaranteed Pension Plan - Single Life DA - Non Single Pay</option>
+            <option value="68616">Max Life Retirement Guaranteed Pension Plan - Single Life DA-Non Single Pay-ROP</option>
+            <option value="68621">Max Life Retirement Guaranteed Pension Plan - Single Life IA-Annuity Certain</option>
+            <option value="68299">Max Life Saral Jeevan Bima Plan - Limited Pay</option>
+            <option value="68304">Max Life Saral Jeevan Bima Plan - Limited Pay</option>
+            <option value="68303">Max Life Saral Jeevan Bima Plan - Regular Pay</option>
+            <option value="68298">Max Life Saral Jeevan Bima Plan - Regular Pay</option>
+            <option value="68297">Max Life Saral Jeevan Bima Plan - Single Pay</option>
+            <option value="68302">Max Life Saral Jeevan Bima Plan - Single Pay</option>
+            <option value="68331">Max Life Saral Pension Plan - Joint Life Immediate Annuity</option>
+            <option value="68333">Max Life Saral Pension Plan - Joint Life Immediate Annuity (Comm)</option>
+            <option value="68330">Max Life Saral Pension Plan - Single Life Immediate Annuity</option>
+            <option value="68332">Max Life Saral Pension Plan - Single Life Immediate Annuity (Comm)</option>
+            <option value="68172">Max Life Savings Advantage Limited Pay Long Term Plan-CO</option>
+            <option value="68176">Max Life Savings Advantage Limited Pay Long Term Plan-NC</option>
+            <option value="68175">Max Life Savings Advantage Limited Pay Short Term Plan-CO</option>
+            <option value="68179">Max Life Savings Advantage Limited Pay Short Term Plan-NC</option>
+            <option value="68173">Max Life Savings Advantage Regular Pay Plan-CO</option>
+            <option value="68177">Max Life Savings Advantage Regular Pay Plan-NC</option>
+            <option value="68174">Max Life Savings Advantage Single Pay Plan-CO</option>
+            <option value="68178">Max Life Savings Advantage Single Pay Plan-NC</option>
+            <option value="68103">Max Life Secure Dreams Plan</option>
+            <option value="68596">Max Life Secure Earnings and Wellness Advantage Plan Elite Variant- Limited Pay</option>
+            <option value="1000017">Max Life Secure Earnings and Wellness Advantage Plan Lite Variant- Limited Pay</option>
+            <option value="68597">Max Life Secure Earnings and Wellness Advantage Plan Lite Variant- Regular Pay</option>
+            <option value="68094">Max Life Shiksha Plus</option>
+            <option value="68046">Max Life Shiksha Plus II</option>
+            <option value="68120">Max Life Shiksha Plus Super (5 Pay)</option>
+            <option value="68026">Max Life Shiksha Plus Super Plan</option>
+            <option value="68051">Max Life Shubh Invest</option>
+            <option value="68083">Max Life SMART Assure (Unit Linked Investment Plan - Indexed)</option>
+            <option value="68050">Max Life SMART Assure (Unit Linked Investment Plan)</option>
+            <option value="68464">Max Life Smart Fixed-return Digital Plan -  Titanium (Limited Pay)</option>
+            <option value="68465">Max Life Smart Fixed-return Digital Plan -  Titanium (Regular Pay)</option>
+            <option value="68463">Max Life Smart Fixed-return Digital Plan -  Titanium (Single Pay)</option>
+            <option value="68458">Max Life Smart Fixed-return Digital Plan - First Life - Gold (Single Pay)</option>
+            <option value="68457">Max Life Smart Fixed-return Digital Plan - Gold (Single Pay)</option>
+            <option value="68461">Max Life Smart Fixed-return Digital Plan - Platinum (Limited Pay)</option>
+            <option value="68462">Max Life Smart Fixed-return Digital Plan - Platinum (Regular Pay)</option>
+            <option value="68460">Max Life Smart Fixed-return Digital Plan - Platinum (Single Pay)</option>
+            <option value="68459">Max Life Smart Fixed-return Digital Plan - Second Life - Gold (Single Pay)</option>
+            <option value="68467">Max Life Smart Fixed-return Digital POS Plan - First Life - Gold (Single Pay)</option>
+            <option value="68466">Max Life Smart Fixed-return Digital POS Plan - Gold (Single Pay)</option>
+            <option value="68470">Max Life Smart Fixed-return Digital POS Plan - Platinum (Limited Pay)</option>
+            <option value="68471">Max Life Smart Fixed-return Digital POS Plan - Platinum (Regular Pay)</option>
+            <option value="68469">Max Life Smart Fixed-return Digital POS Plan - Platinum (Single Pay)</option>
+            <option value="68468">Max Life Smart Fixed-return Digital POS Plan - Second Life - Gold (Single Pay)</option>
+            <option value="68473">Max Life Smart Fixed-return Digital POS Plan - Titanium (Limited Pay)</option>
+            <option value="68474">Max Life Smart Fixed-return Digital POS Plan - Titanium (Regular Pay)</option>
+            <option value="68472">Max Life Smart Fixed-return Digital POS Plan - Titanium (Single Pay)</option>
+            <option value="68492">Max Life Smart Flexi Protect Solution - Online (Limited Pay)</option>
+            <option value="68495">Max Life Smart Flexi Protect Solution - Online (Regular Pay)</option>
+            <option value="68486">Max Life Smart Flexi Protect Solution (Limited Pay)</option>
+            <option value="68489">Max Life Smart Flexi Protect Solution (Regular Pay)</option>
+            <option value="68493">Max Life Smart Flexi Protect Solution Premium - Online (Limited Pay)</option>
+            <option value="68496">Max Life Smart Flexi Protect Solution Premium - Online (Regular Pay)</option>
+            <option value="68487">Max Life Smart Flexi Protect Solution Premium (Limited Pay)</option>
+            <option value="68490">Max Life Smart Flexi Protect Solution Premium (Regular Pay)</option>
+            <option value="68494">Max Life Smart Flexi Protect Solution Risk - Online (Limited Pay)</option>
+            <option value="68497">Max Life Smart Flexi Protect Solution Risk - Online (Regular Pay)</option>
+            <option value="68488">Max Life Smart Flexi Protect Solution Risk (Limited Pay)</option>
+            <option value="68491">Max Life Smart Flexi Protect Solution Risk (Regular Pay)</option>
+            <option value="68140">Max Life Smart Guaranteed Income Plan</option>
+            <option value="68410">Max Life Smart Guaranteed Pension Plan - Joint Life Immediate Annuity</option>
+            <option value="68416">Max Life Smart Guaranteed Pension Plan – Joint Life Immediate Annuity FIB</option>
+            <option value="68406">Max Life Smart Guaranteed Pension Plan – Joint Life Immediate Annuity ROP</option>
+            <option value="68408">Max Life Smart Guaranteed Pension Plan - Single Life Immediate Annuity</option>
+            <option value="68415">Max Life Smart Guaranteed Pension Plan - Single Life Immediate Annuity FIB</option>
+            <option value="68405">Max Life Smart Guaranteed Pension Plan - Single Life Immediate Annuity ROP</option>
+            <option value="68077">Max Life Smart Invest Pension (Indexed - Fund Coverage)</option>
+            <option value="68079">Max Life Smart Invest Pension Plus (Fund Coverage)</option>
+            <option value="68080">Max Life Smart Invest Pension Plus (Indexed - Fund Coverage)</option>
+            <option value="68074">Max Life Smart Invest Pension Plus (Single pay - Fund coverage)</option>
+            <option value="68087">Max Life Smart Invest Pension Super ( Regular Indexed Plan)</option>
+            <option value="68088">Max Life Smart Invest Pension Super ( Regular Plan)</option>
+            <option value="68089">Max Life Smart Invest Pension Super (Single Pay Plan)</option>
+            <option value="68078">Max Life Smart Invest Pension-Fund Coverage</option>
+            <option value="68483">Max Life Smart Secure Easy Solution - Return (Limited Pay) - Offline</option>
+            <option value="68509">Max Life Smart Secure Easy Solution – Return (Pay till 60) - Offline</option>
+            <option value="68482">Max Life Smart Secure Easy Solution (Limited Pay) - Offline</option>
+            <option value="68508">Max Life Smart Secure Easy Solution (Pay till 60) – Offline</option>
+            <option value="68583">Max Life Smart Secure Plus - Joint Life - WOP Rider</option>
+            <option value="68542">Max Life Smart Secure Plus Joint Life Cover NROP- Limited Pay</option>
+            <option value="68559">Max Life Smart Secure Plus Joint Life Cover NROP- Pay till 60</option>
+            <option value="68541">Max Life Smart Secure Plus Joint Life Cover NROP- Regular Pay</option>
+            <option value="68540">Max Life Smart Secure Plus Joint Life Cover NROP- Single Pay</option>
+            <option value="68562">Max Life Smart Secure Plus Joint Life Cover ROP- Limited Pay</option>
+            <option value="68563">Max Life Smart Secure Plus Joint Life Cover ROP- Pay till 60</option>
+            <option value="68561">Max Life Smart Secure Plus Joint Life Cover ROP- Regular Pay</option>
+            <option value="68560">Max Life Smart Secure Plus Joint Life Cover ROP- Single Pay</option>
+            <option value="68312">Max Life Smart Secure Plus Plan_60 Pay_Offline</option>
+            <option value="68311">Max Life Smart Secure Plus Plan_60 Pay_Online</option>
+            <option value="68308">Max Life Smart Secure Plus Plan_Limited_Offline</option>
+            <option value="68307">Max Life Smart Secure Plus Plan_Limited_Online</option>
+            <option value="68310">Max Life Smart Secure Plus Plan_Regular_Offline</option>
+            <option value="68309">Max Life Smart Secure Plus Plan_Regular_Online</option>
+            <option value="68321">Max Life Smart Secure Plus Plan_Return_60 Pay_Offline</option>
+            <option value="68320">Max Life Smart Secure Plus Plan_Return_60 Pay_Online</option>
+            <option value="68317">Max Life Smart Secure Plus Plan_Return_Limited_Offline</option>
+            <option value="68315">Max Life Smart Secure Plus Plan_Return_Limited_Online</option>
+            <option value="68319">Max Life Smart Secure Plus Plan_Return_Regular_Offline</option>
+            <option value="68318">Max Life Smart Secure Plus Plan_Return_Regular_Online</option>
+            <option value="68314">Max Life Smart Secure Plus Plan_Return_Single_Offline</option>
+            <option value="68313">Max Life Smart Secure Plus Plan_Return_Single_Online</option>
+            <option value="68306">Max Life Smart Secure Plus Plan_Single_Offline</option>
+            <option value="68305">Max Life Smart Secure Plus Plan_Single_Online</option>
+            <option value="68097">Max Life SMART Steps (Fund Coverage)</option>
+            <option value="68098">Max Life SMART Steps Plus (Fund Coverage)</option>
+            <option value="68247">Max Life Smart Term Plan_60 Pay_CO</option>
+            <option value="68259">Max Life Smart Term Plan_60 Pay_NC</option>
+            <option value="68203">Max Life Smart Term Plan_Limited_CO</option>
+            <option value="68249">Max Life Smart Term Plan_Limited_NC</option>
+            <option value="68193">Max Life Smart Term Plan_Regular_CO</option>
+            <option value="68248">Max Life Smart Term Plan_Regular_NC</option>
+            <option value="68254">Max Life Smart Term Plan_Return_60 Pay_CO</option>
+            <option value="68258">Max Life Smart Term Plan_Return_60 Pay_NC</option>
+            <option value="68252">Max Life Smart Term Plan_Return_Limited_CO</option>
+            <option value="68256">Max Life Smart Term Plan_Return_Limited_NC</option>
+            <option value="68263">Max Life Smart Term Plan_Return_Regular_CO</option>
+            <option value="68255">Max Life Smart Term Plan_Return_Regular_NC</option>
+            <option value="68253">Max Life Smart Term Plan_Return_Single_CO</option>
+            <option value="68257">Max Life Smart Term Plan_Return_Single_NC</option>
+            <option value="68261">Max Life Smart Term Plan_Single_CO</option>
+            <option value="68250">Max Life Smart Term Plan_Single_NC</option>
+            <option value="68604">Max Life Smart Total Elite Protection Plan - Limited Pay Offline</option>
+            <option value="68600">Max Life Smart Total Elite Protection Plan - Limited Pay Online</option>
+            <option value="68605">Max Life Smart Total Elite Protection Plan - Pay till 60 Offline</option>
+            <option value="68601">Max Life Smart Total Elite Protection Plan - Pay till 60 Online</option>
+            <option value="68603">Max Life Smart Total Elite Protection Plan - Regular Pay Offline</option>
+            <option value="68599">Max Life Smart Total Elite Protection Plan - Regular Pay Online</option>
+            <option value="68602">Max Life Smart Total Elite Protection Plan - Single Pay Offline</option>
+            <option value="68598">Max Life Smart Total Elite Protection Plan - Single Pay Online</option>
+            <option value="68295">Max Life Smart Wealth - Long Term Plan</option>
+            <option value="68358">Max Life Smart Wealth - Long Term Plan - POS (Non - Par)</option>
+            <option value="68291">Max Life Smart Wealth - Long Term Plan (Non - Par)</option>
+            <option value="68588">Max Life Smart Wealth - Long Term Plan Regular - POS (Non - Par)</option>
+            <option value="68587">Max Life Smart Wealth - Long Term Plan Regular (Non - Par)</option>
+            <option value="68289">Max Life Smart Wealth - Lump Sum - Limited Pay - POS Plan (Non - Par)</option>
+            <option value="68287">Max Life Smart Wealth - Lump Sum - Limited Pay Plan (Non - Par)</option>
+            <option value="68290">Max Life Smart Wealth - Lump Sum - Regular Pay - POS Plan (Non - Par)</option>
+            <option value="68288">Max Life Smart Wealth - Lump Sum - Regular Pay Plan (Non - Par)</option>
+            <option value="68359">Max Life Smart Wealth - Short Term Plan - POS (Non - Par)</option>
+            <option value="68292">Max Life Smart Wealth - Short Term Plan (Non - Par)</option>
+            <option value="68579">Max Life Smart Wealth Advantage Growth Par Plus - PCB Rider</option>
+            <option value="68570">Max Life Smart Wealth Advantage Growth Par Plus-Balanced Income-Fixed Term</option>
+            <option value="68569">Max Life Smart Wealth Advantage Growth Par Plus-Balanced Income-Fixed Term(PCB)</option>
+            <option value="68571">Max Life Smart Wealth Advantage Growth Par Plus-Balanced Income-Whole Life</option>
+            <option value="68572">Max Life Smart Wealth Advantage Growth Par Plus-Balanced Income-Whole Life (PCB)</option>
+            <option value="68574">Max Life Smart Wealth Advantage Growth Par Plus-Future Income-Fixed Term</option>
+            <option value="68573">Max Life Smart Wealth Advantage Growth Par Plus-Future Income-Fixed Term(PCB)</option>
+            <option value="68575">Max Life Smart Wealth Advantage Growth Par Plus-Future Income-Whole Life</option>
+            <option value="68576">Max Life Smart Wealth Advantage Growth Par Plus-Future Income-Whole Life (PCB)</option>
+            <option value="68566">Max Life Smart Wealth Advantage Growth Par Plus-Insta Income-Fixed Term</option>
+            <option value="68565">Max Life Smart Wealth Advantage Growth Par Plus-Insta Income-Fixed Term(PCB)</option>
+            <option value="68567">Max Life Smart Wealth Advantage Growth Par Plus-Insta Income-Whole Life</option>
+            <option value="68568">Max Life Smart Wealth Advantage Growth Par Plus-Insta Income-Whole Life (PCB)</option>
+            <option value="68577">Max Life Smart Wealth Advantage Growth Par Plus-Life Long Income-Whole Life</option>
+            <option value="68578">Max Life Smart Wealth Advantage Growth Par Plus-Life Long Income-Whole Life (PCB)</option>
+            <option value="68522">Max Life Smart Wealth Advantage Guarantee - Early Wealth - Limited Pay</option>
+            <option value="68534">Max Life Smart Wealth Advantage Guarantee - Early Wealth - Limited Pay PCB</option>
+            <option value="68523">Max Life Smart Wealth Advantage Guarantee - Early Wealth - Regular Pay</option>
+            <option value="68535">Max Life Smart Wealth Advantage Guarantee - Early Wealth - Regular Pay PCB</option>
+            <option value="68520">Max Life Smart Wealth Advantage Guarantee - Long Term Wealth - Limited Pay</option>
+            <option value="68521">Max Life Smart Wealth Advantage Guarantee - Long Term Wealth - Limited Pay PCB</option>
+            <option value="68518">Max Life Smart Wealth Advantage Guarantee - Regular Wealth - Limited Pay</option>
+            <option value="68519">Max Life Smart Wealth Advantage Guarantee - Regular Wealth - Limited Pay PCB</option>
+            <option value="68516">Max Life Smart Wealth Advantage Guarantee - Wealth Milestones - Limited Pay</option>
+            <option value="68517">Max Life Smart Wealth Advantage Guarantee - Wealth Milestones - Limited Pay PCB</option>
+            <option value="68515">Max Life Smart Wealth Advantage Guarantee - Wealth Milestones - Single Pay</option>
+            <option value="68524">Max Life Smart Wealth Advantage Guarantee - Whole Life - Limited Pay</option>
+            <option value="68673">Max Life Smart Wealth Advantage Guaranteed Elite Long Term Wealth Plan</option>
+            <option value="68674">Max Life Smart Wealth Advantage Guaranteed Elite Long Term Wealth Plan-PCB</option>
+            <option value="68671">Max Life Smart Wealth Advantage Guaranteed Elite Wealth for Milestones Plan</option>
+            <option value="68672">Max Life Smart Wealth Advantage Guaranteed Elite Wealth for Milestones Plan-PCB</option>
+            <option value="68536">Max Life Smart Wealth Advantage Guarantee-Early Wealth-Limited Pay PCB-POS</option>
+            <option value="68532">Max Life Smart Wealth Advantage Guarantee-Early Wealth-Limited Pay-POS</option>
+            <option value="68537">Max Life Smart Wealth Advantage Guarantee-Early Wealth-Regular Pay PCB-POS</option>
+            <option value="68533">Max Life Smart Wealth Advantage Guarantee-Early Wealth-Regular Pay-POS</option>
+            <option value="68531">Max Life Smart Wealth Advantage Guarantee-Regular Wealth-Limited Pay PCB-POS</option>
+            <option value="68530">Max Life Smart Wealth Advantage Guarantee-Regular Wealth-Limited Pay-POS</option>
+            <option value="68529">Max Life Smart Wealth Advantage Guarantee-Wealth Milestones-Limited Pay PCB-POS</option>
+            <option value="68528">Max Life Smart Wealth Advantage Guarantee-Wealth Milestones-Limited Pay-POS</option>
+            <option value="68527">Max Life Smart Wealth Advantage Guarantee-Wealth Milestones-Single Pay-POS</option>
+            <option value="68339">Max Life Smart Wealth Par Plan - Deferred Income</option>
+            <option value="68342">Max Life Smart Wealth Par Plan - Deferred Income Plus PCB</option>
+            <option value="68337">Max Life Smart Wealth Par Plan - Early Income</option>
+            <option value="68340">Max Life Smart Wealth Par Plan - Early Income Plus PCB</option>
+            <option value="68338">Max Life Smart Wealth Par Plan - Early Income with Money Back</option>
+            <option value="68341">Max Life Smart Wealth Par Plan - Early Income with Money Back Plus PCB</option>
+            <option value="68360">Max Life Smart Wealth Whole Life - First Life  - Regular Pay Plan (Non - Par)</option>
+            <option value="68293">Max Life Smart Wealth whole life - First Life  - Single Pay Plan (Non - Par)</option>
+            <option value="68361">Max Life Smart Wealth Whole Life - Second Life - Regular Pay Plan (Non - Par)</option>
+            <option value="68294">Max Life Smart Wealth whole life - Second Life - Single Pay Plan (Non - Par)</option>
+            <option value="68367">Max Life Smart Wealth Whole Life-First Life-Regular Pay Plan-POS (Non - Par)</option>
+            <option value="68371">Max Life Smart Wealth Whole Life-Second Life-Regular Pay Plan-POS (Non - Par)</option>
+            <option value="68099">Max Life SMART Xpress (Single Pay Plan)</option>
+            <option value="68053">Max Life SMART Xpress (ULIP - Single Pay)</option>
+            <option value="67968">Max Life Super Savor Bond</option>
+            <option value="68000">Max Life Super Term Plan</option>
+            <option value="68132">Max Life Super Term Plan Increasing Sum Assured</option>
+            <option value="68675">Max Life SWAG Elite Policy Continuance Benefit (Non-Par)</option>
+            <option value="1000006">Max Life SWAG Pension Group Plan - Joint Life Deferred Annuity</option>
+            <option value="1000010">Max Life SWAG Pension Group Plan - Joint Life Deferred Annuity (ROP)</option>
+            <option value="1000008">Max Life SWAG Pension Group Plan - Joint Life IA - Fixed Proportion of ROP</option>
+            <option value="1000004">Max Life SWAG Pension Group Plan - Joint Life Immediate Annuity</option>
+            <option value="1000005">Max Life SWAG Pension Group Plan - Single Life Deferred Annuity</option>
+            <option value="1000009">Max Life SWAG Pension Group Plan - Single Life Deferred Annuity (ROP)</option>
+            <option value="1000011">Max Life SWAG Pension Group Plan - Single Life IA - Early ROP</option>
+            <option value="1000007">Max Life SWAG Pension Group Plan - Single Life IA - Fixed Proportion of ROP</option>
+            <option value="1000003">Max Life SWAG Pension Group Plan - Single Life Immediate Annuity</option>
+            <option value="1000012">Max Life SWAG Pension Group Plan - SL IA - Increasing Annuity (ROP)</option>
+            <option value="68628">Max Life SWAG Pension Plan - JL IA - Fixed Proportion of ROP (FIB)</option>
+            <option value="68625">Max Life SWAG Pension Plan - JL IA - Fixed Proportion of ROP (POS)</option>
+            <option value="68609">Max Life SWAG Pension Plan - Joint Life Deferred Annuity</option>
+            <option value="68615">Max Life SWAG Pension Plan - Joint Life Deferred Annuity (ROP)</option>
+            <option value="68613">Max Life SWAG Pension Plan - Joint Life IA - Fixed Proportion of ROP</option>
+            <option value="68607">Max Life SWAG Pension Plan - Joint Life Immediate Annuity</option>
+            <option value="68608">Max Life SWAG Pension Plan - Single Life Deferred Annuity</option>
+            <option value="68614">Max Life SWAG Pension Plan - Single Life Deferred Annuity (ROP)</option>
+            <option value="68620">Max Life SWAG Pension Plan - Single Life IA - Early ROP</option>
+            <option value="68612">Max Life SWAG Pension Plan - Single Life IA - Fixed Proportion of ROP</option>
+            <option value="68606">Max Life SWAG Pension Plan - Single Life Immediate Annuity</option>
+            <option value="1000002">Max Life SWAG Pension Plan - SL IA - Block Increase Annuity (ROP)</option>
+            <option value="68626">Max Life SWAG Pension Plan - SL IA - Fixed Proportion of ROP (FIB)</option>
+            <option value="68624">Max Life SWAG Pension Plan - SL IA - Fixed Proportion of ROP (POS)</option>
+            <option value="68627">Max Life SWAG Pension Plan - SL IA - Increasing Annuity (ROP)</option>
+            <option value="68656">Max Life Term Booster with Accelerated Terminal Illness Limited NROP UL Rider</option>
+            <option value="68636">Max Life Term Booster with Accelerated Terminal Illness Limited Pay NROP Rider</option>
+            <option value="68646">Max Life Term Booster with Accelerated Terminal Illness Limited Pay ROP Rider</option>
+            <option value="68665">Max Life Term Booster with Accelerated Terminal Illness Limited ROP UL Rider</option>
+            <option value="68652">Max Life Term Booster with Accelerated Terminal Illness Regular NROP UL Rider</option>
+            <option value="68632">Max Life Term Booster with Accelerated Terminal Illness Regular Pay NROP Rider</option>
+            <option value="68642">Max Life Term Booster with Accelerated Terminal Illness Regular Pay ROP Rider</option>
+            <option value="68662">Max Life Term Booster with Accelerated Terminal Illness Regular ROP UL Rider</option>
+            <option value="68649">Max Life Term Booster with Accelerated Terminal Illness Single NROP UL Rider</option>
+            <option value="68629">Max Life Term Booster with Accelerated Terminal Illness Single Pay NROP Rider</option>
+            <option value="68639">Max Life Term Booster with Accelerated Terminal Illness Single Pay ROP Rider</option>
+            <option value="68659">Max Life Term Booster with Accelerated Terminal Illness Single ROP UL Rider</option>
+            <option value="68181">Max Life Term Plus Rider</option>
+            <option value="68090">Max Life Unit Builder Plus (10 Pay - Indexed)</option>
+            <option value="68091">Max Life Unit Builder Plus (10 Pay)</option>
+            <option value="68052">Max Life Unit Builder Unit Linked Investment Plan - Fund Coverage</option>
+            <option value="68182">Max Life Waiver Of Premium Plus Rider</option>
+            <option value="68325">Max Life Waiver Of Premium Plus Rider CO</option>
+            <option value="68354">Max Life Waiver Of Premium Plus Rider NC</option>
+            <option value="68400">Max Life Wavier of Premium - ULIP</option>
+            <option value="68111">Max Life Whole Life Super 10 pay</option>
+            <option value="68112">Max Life Whole Life Super 15 pay</option>
+            <option value="68113">Max Life Whole Life Super 20 pay</option>
+            <option value="68142">Max Life Z-Reinsurance Yearly Renewable Term</option>
+            <option value="68223">MIAP</option>
+            <option value="68167">OSP</option>
+            <option value="68220">OTP Plus</option>
+            <option value="67925">Pension Plan</option>
+            <option value="67921">Pension Plan</option>
+            <option value="2">Policy 1</option>
+            <option value="3">Policy 2</option>
+            <option value="4">Policy 3</option>
+            <option value="68241">POS</option>
+            <option value="67915">Protection</option>
+            <option value="67916">Protection Plan</option>
+            <option value="68225">PWP</option>
+            <option value="68224">SAP</option>
+            <option value="67922">Savings Plan</option>
+            <option value="68243">SHIKSHA PLUS</option>
+            <option value="68233">STP</option>
+            <option value="68357">test</option>
+            <option value="1000125">TEST growth</option>
+            <option value="67918">Traditional</option>
+            <option value="67919">ULIP</option>
+            <option value="10">ULIP</option>
+            <option value="68232">WLS</option>
+              </select>
+            </div>
+            <div class="s-count" id="pCount">700 options</div>
+          </div>
+          <div class="field">
+            <label>Territory <span class="tip">type to filter 229 options</span></label>
+            <div class="searchable">
+              <div class="s-wrap">
+                <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" class="s-search" id="territorySearch" placeholder="Search territories…" oninput="filterSel('Territory','territorySearch','tCount')" autocomplete="off"/>
+              </div>
+              <select id="Territory" name="Territory" onchange="UpdateTerritoryName()">
+<option value="82">Agra</option>
+            <option value="83">Agra 2</option>
+            <option value="49446">Ahmedabad _Greenfield</option>
+            <option value="237">Ahmedabad 1</option>
+            <option value="236">Ahmedabad 2</option>
+            <option value="235">Ahmedabad 3</option>
+            <option value="234">Ahmedabad 4</option>
+            <option value="233">Ahmedabad 5</option>
+            <option value="162">Ahmednagar</option>
+            <option value="207">Ajmer</option>
+            <option value="84">Aligarh</option>
+            <option value="85">Allahabad</option>
+            <option value="208">Alwar 1</option>
+            <option value="209">Ambala 1</option>
+            <option value="163">Amrawati</option>
+            <option value="210">Amritsar</option>
+            <option value="232">Anand</option>
+            <option value="115">Anantapur 1</option>
+            <option value="185">Asansol 1</option>
+            <option value="164">Aurangabad 2</option>
+            <option value="117">Bangalore</option>
+            <option value="116">Bangalore 10</option>
+            <option value="118">Bangalore 2</option>
+            <option value="120">Bangalore 3</option>
+            <option value="121">Bangalore 5</option>
+            <option value="165">Baramati</option>
+            <option value="190">Barddhaman</option>
+            <option value="88">Bareilly</option>
+            <option value="231">Baroda 1</option>
+            <option value="230">Baroda 2</option>
+            <option value="122">Belgaum 1</option>
+            <option value="191">Berhampur 1</option>
+            <option value="228">Bharuch</option>
+            <option value="211">Bhatinda</option>
+            <option value="229">Bhavnagar 1</option>
+            <option value="86">Bhopal 1</option>
+            <option value="186">Bhubaneshwar</option>
+            <option value="187">Bhubaneswar 2</option>
+            <option value="212">Bikaner</option>
+            <option value="188">Bilaspur</option>
+            <option value="189">Bokaro</option>
+            <option value="87">Bulandshaher 1</option>
+            <option value="129">Calicut</option>
+            <option value="41644">CAT RTR DLF HO</option>
+            <option value="213">Chandigarh</option>
+            <option value="166">Chandrapur</option>
+            <option value="49470">Chennai _Greenfield</option>
+            <option value="125">Chennai 2</option>
+            <option value="126">Chennai 4</option>
+            <option value="127">Chennai 5</option>
+            <option value="128">Chennai 7</option>
+            <option value="49555">Chennai_APC</option>
+            <option value="41199">Coimbatore 2</option>
+            <option value="131">Coimbatore 2</option>
+            <option value="27">Corporate Office</option>
+            <option value="123">Cuddapah</option>
+            <option value="192">Cuttack_APC</option>
+            <option value="89">Dehradun</option>
+            <option value="33">Delhi 1</option>
+            <option value="57">Delhi 11</option>
+            <option value="58">Delhi 12</option>
+            <option value="51">Delhi 13</option>
+            <option value="56">Delhi 14</option>
+            <option value="32">Delhi 16</option>
+            <option value="29">Delhi 2</option>
+            <option value="59">Delhi 21</option>
+            <option value="53">Delhi 26</option>
+            <option value="60">Delhi 3</option>
+            <option value="55">Delhi 4</option>
+            <option value="30">Delhi 5</option>
+            <option value="31">Delhi 6</option>
+            <option value="54">Delhi 7</option>
+            <option value="61">Delhi 8</option>
+            <option value="62">Delhi 9</option>
+            <option value="49488">Delhi A_Greenfield</option>
+            <option value="49489">Delhi B _Greenfield</option>
+            <option value="194">Dhanbad 1</option>
+            <option value="195">Durg 1</option>
+            <option value="193">Durgapur_APC</option>
+            <option value="268">EAGR1</option>
+            <option value="269">EAMR1</option>
+            <option value="302">EHOM1</option>
+            <option value="132">Erode 1_APC</option>
+            <option value="90">Faridabad</option>
+            <option value="91">Faridabad 2</option>
+            <option value="227">Gandhidham 1</option>
+            <option value="226">Gandhinagar 1</option>
+            <option value="196">Gaya</option>
+            <option value="94">Ghaziabad 2</option>
+            <option value="92">Gorakhpur 1</option>
+            <option value="133">Guntur 1</option>
+            <option value="66">Gurgaon</option>
+            <option value="67">Gurgaon 2</option>
+            <option value="197">Guwahati</option>
+            <option value="38419">Guwahati 2</option>
+            <option value="93">Gwalior</option>
+            <option value="95">Haldwani</option>
+            <option value="96">Haridwar 1</option>
+            <option value="225">Himmatnagar</option>
+            <option value="134">Hubli_APC</option>
+            <option value="135">Hyderabad</option>
+            <option value="136">Hyderabad 2</option>
+            <option value="137">Hyderabad 3</option>
+            <option value="138">Hyderabad 5</option>
+            <option value="97">Indore</option>
+            <option value="98">Indore 2</option>
+            <option value="99">Jabalpur</option>
+            <option value="262">Jaipur</option>
+            <option value="261">Jaipur 2</option>
+            <option value="49518">Jaipur_Greenfield</option>
+            <option value="214">Jalandhar</option>
+            <option value="167">Jalgaon</option>
+            <option value="215">Jammu</option>
+            <option value="224">Jamnagar</option>
+            <option value="199">Jamshedpur</option>
+            <option value="100">Jhansi 1</option>
+            <option value="216">Jodhpur 1</option>
+            <option value="140">Kancheepuram</option>
+            <option value="259">Kangra</option>
+            <option value="141">Kannur</option>
+            <option value="101">Kanpur 1</option>
+            <option value="102">Kanpur 2</option>
+            <option value="143">Karimnagar</option>
+            <option value="260">Karnal 1</option>
+            <option value="142">Kochin</option>
+            <option value="168">Kolhapur 1</option>
+            <option value="200">Kolkata 1</option>
+            <option value="201">Kolkata 2</option>
+            <option value="139">Kollam</option>
+            <option value="258">Kota</option>
+            <option value="144">Kottayam</option>
+            <option value="256">Kullu 1</option>
+            <option value="257">Kurukshetra</option>
+            <option value="169">Latur</option>
+            <option value="103">Lucknow</option>
+            <option value="104">Lucknow 2</option>
+            <option value="106">Lucknow 4</option>
+            <option value="255">Ludhiana</option>
+            <option value="254">Ludhiana 2</option>
+            <option value="170">Madgao 1</option>
+            <option value="145">Madurai 1</option>
+            <option value="49569">Madurai_APC</option>
+            <option value="253">Mandi 1</option>
+            <option value="146">Mangalore 1</option>
+            <option value="109">Mathura 1</option>
+            <option value="107">Meerut 1</option>
+            <option value="223">Mehsana</option>
+            <option value="108">Moradabad</option>
+            <option value="35">Mumbai 1</option>
+            <option value="37">Mumbai 10</option>
+            <option value="38">Mumbai 12</option>
+            <option value="39">Mumbai 18</option>
+            <option value="49">Mumbai 19</option>
+            <option value="43">Mumbai 2</option>
+            <option value="50">Mumbai 27</option>
+            <option value="44">Mumbai 3</option>
+            <option value="48">Mumbai 33</option>
+            <option value="41">Mumbai 34</option>
+            <option value="45">Mumbai 4</option>
+            <option value="36">Mumbai 5</option>
+            <option value="46">Mumbai 6</option>
+            <option value="42">Mumbai 7</option>
+            <option value="47">Mumbai 9</option>
+            <option value="147">Mysore 2</option>
+            <option value="171">Nagpur</option>
+            <option value="172">Nagpur 2</option>
+            <option value="173">Nanded 1</option>
+            <option value="174">Nasik 1</option>
+            <option value="175">Nasik 3</option>
+            <option value="222">Navsari 1</option>
+            <option value="148">Nellaur</option>
+            <option value="110">Noida</option>
+            <option value="111">Noida 3</option>
+            <option value="74">Others</option>
+            <option value="47954">Others</option>
+            <option value="48044">Others</option>
+            <option value="38556">Others</option>
+            <option value="38560">Others</option>
+            <option value="38572">Others</option>
+            <option value="9608">Others</option>
+            <option value="22282">Others</option>
+            <option value="25134">Others</option>
+            <option value="30347">Others</option>
+            <option value="38408">Others</option>
+            <option value="177">Panaji 1</option>
+            <option value="251">Panchkula</option>
+            <option value="63">Panipat</option>
+            <option value="252">Patiala</option>
+            <option value="202">Patna 1</option>
+            <option value="176">Phonda</option>
+            <option value="149">Pondicherry</option>
+            <option value="178">Pune 1</option>
+            <option value="179">Pune 2</option>
+            <option value="180">Pune 4</option>
+            <option value="181">Pune 5</option>
+            <option value="203">Raipur 1</option>
+            <option value="150">Rajamundhry</option>
+            <option value="221">Rajkot</option>
+            <option value="204">Ranchi 1</option>
+            <option value="64">Rohtak</option>
+            <option value="205">Rourkela 1</option>
+            <option value="250">S Ganga Nagar 1</option>
+            <option value="112">Saharanpur</option>
+            <option value="151">Salem_APC</option>
+            <option value="183">Sangli 1</option>
+            <option value="249">Shimla</option>
+            <option value="206">Siliguri_APC</option>
+            <option value="182">Solapur</option>
+            <option value="248">Srinagar</option>
+            <option value="220">Surat</option>
+            <option value="219">Surat 2</option>
+            <option value="217">Surat 3</option>
+            <option value="153">Thiruvalla</option>
+            <option value="155">Tirunelveli 1_APC</option>
+            <option value="156">Tirupati 1</option>
+            <option value="154">Trichi</option>
+            <option value="152">Trichur</option>
+            <option value="157">Trivandrum</option>
+            <option value="247">Udaipur 1</option>
+            <option value="113">Ujjain</option>
+            <option value="218">Vapi 1</option>
+            <option value="114">Varanasi</option>
+            <option value="184">Vasco</option>
+            <option value="158">Vellore 1</option>
+            <option value="159">Vijayawada</option>
+            <option value="38596">Vijaywada 2</option>
+            <option value="160">Visakapatnam</option>
+            <option value="161">Warrangal</option>
+            <option value="246">Yamunanagar</option>
+              </select>
+            </div>
+            <div class="s-count" id="tCount">229 options</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-div"></div>
+
+      <!-- Section: Case Details -->
+      <div class="section">
+        <div class="section-title">Case Details</div>
+
+        <div class="g4" style="margin-bottom:1.1rem;">
+          <div class="field">
+            <label for="CaseType">Type</label>
+            <select id="CaseType" name="CaseType">
+<option value="0"></option>
+            <option value="1">Query</option>
+            <option value="4">Freelook retained with plan change</option>
+            <option value="2">Service Request</option>
+            <option value="3">Complex Query</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="CaseReason">Reason</label>
+            <select id="CaseReason" name="CaseReason">
+<option value="0"></option>
+            <option value="1">New Problem</option>
+            <option value="2">Existing Problem</option>
+            <option value="3">Complex Functionality</option>
+            <option value="4">Unclear Instructions</option>
+            <option value="5">Not Trained</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="StatusCode">Status Code</label>
+            <select id="StatusCode" name="StatusCode">
+<option value="5">Closed</option>
+            <option value="6">Re Opened</option>
+            <option value="100002">Pending</option>
+            <option value="100006">Acknowledged</option>
+            <option value="100009">Manually Forwarded</option>
+            <option value="100010">Sent to NEFT QC</option>
+            <option value="100011">Pending for Finance Re-Entering</option>
+            <option value="100012">Sent to Finance</option>
+            <option value="100013">Sent for Refund Batch</option>
+            <option value="100014">NEFT Rejected- Cheque Refund</option>
+            <option value="100015">NEFT Rejected - Followup Telecalling</option>
+            <option value="100016">Sent to Finance CF</option>
+            <option value="100017">Refund Success</option>
+            <option value="100019">GO Discrepancy</option>
+            <option value="100020">Incorrect Details</option>
+            <option value="100021">Assigned to Finance Banking</option>
+            <option value="100022">NEFT Success</option>
+            <option value="100023">Resolved</option>
+            <option value="100026">Refund Fail</option>
+            <option value="100027">Sent to Finance PTF</option>
+            <option value="100028">Sent to POS</option>
+            <option value="100029">Pending for Approval Attachment</option>
+            <option value="100031">Sent to CAT</option>
+            <option value="100032">Sent to GO</option>
+            <option value="100038">Follow-Up Pending</option>
+            <option value="100039">Supervisor- Decision Awaited</option>
+            <option value="100040">Rework Required</option>
+            <option value="100042">Received for Vetting</option>
+            <option value="100046">SA Pending</option>
+            <option value="100057">Appeal Application Pending</option>
+            <option value="100058">Sent for Approval</option>
+            <option value="100061">Won</option>
+            <option value="100070">Legal Decision Delivered</option>
+            <option value="100071">Assign to Grv</option>
+            <option value="100081">Forwarded to Supervisor</option>
+            <option value="100089">Sent to POS CF</option>
+            <option value="100094">Forward to Approver 1</option>
+            <option value="100095">Forward to Approver 2</option>
+            <option value="100096">Forward to Approver 3</option>
+            <option value="100097">Forward to Approver 4</option>
+            <option value="100124">Rejected</option>
+            <option value="100137">Forward to IT</option>
+            <option value="100151">New_GO</option>
+            <option value="100160">Assigned to Approver</option>
+            <option value="100178">Assigned to Renewal</option>
+            <option value="100187">Assigned to ECS</option>
+            <option value="100188">Assigned to Policy Issuance</option>
+            <option value="100202">Approved after Vetting</option>
+            <option value="100252">Waiting for NEFT Confirmation by Bank</option>
+            <option value="100261">Sent for Resolution</option>
+            <option value="100281">Assign to Illustration</option>
+            <option value="100284">Assigned to NEFT QC</option>
+            <option value="100285">Sent to Finance Refund</option>
+            <option value="100294">Assign to Cancellation Team</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="Layout">Layout</label>
+            <select id="Layout" name="Layout">
+<option value="101360">S2S</option>
+            <option value="301285">TEST EMAIL SYNDICATION</option>
+            <option value="1005">Default</option>
+            <option value="301172">Agent Layout</option>
+            <option value="101159">Customer Service</option>
+            <option value="301300">Email Bot - Live Chat</option>
+            <option value="101178">Agent and Prospect</option>
+            <option value="101161">Claims Logging Screen</option>
+            <option value="101367">Email Syndication</option>
+            <option value="101229">Individual Claims All Layouts</option>
+            <option value="101219">Grievance Generic Layout</option>
+            <option value="101253">Grievance_1 New</option>
+            <option value="101185">Litigation_Layout</option>
+            <option value="101245">CS_OTP Layout</option>
+            <option value="101233">Grievance 3 layout</option>
+            <option value="101302">Agency Layout</option>
+            <option value="101339">GRIEVANCE 2 Real_Updated</option>
+            <option value="101336">GO_MYMONEY</option>
+            <option value="101356">FCR - Non FCR Revamping</option>
+            <option value="101359">Grievance 4_Pre/Post Issuance</option>
+            <option value="101363">Child</option>
+            <option value="101371">GRIEVANCE_5_NEW</option>
+            <option value="101382">Non FCR - Re-entering in Policy</option>
+            <option value="101376">Customer Lead</option>
+            <option value="101378">Global Printer</option>
+            <option value="101396">Child - Re-enter in Policy</option>
+            <option value="101399">Litigation_Delivery_Claims Final</option>
+            <option value="301169">FCR BRE</option>
+            <option value="301255">Add Problem Activity</option>
+            <option value="301277">Policy Eligibility</option>
+            <option value="301287">Syndication Test</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="field">
+            <label>Priority</label>
+            <div class="pill-group" id="priorityGroup">
+              <button type="button" class="pill p-none selected" data-val="0" onclick="selectPill('priorityGroup','CasePriorityHidden',this)">None</button>
+              <button type="button" class="pill p-asap" data-val="1" onclick="selectPill('priorityGroup','CasePriorityHidden',this)">ASAP</button>
+              <button type="button" class="pill p-high" data-val="2" onclick="selectPill('priorityGroup','CasePriorityHidden',this)">High</button>
+              <button type="button" class="pill p-normal" data-val="3" onclick="selectPill('priorityGroup','CasePriorityHidden',this)">Normal</button>
+              <button type="button" class="pill p-low" data-val="4" onclick="selectPill('priorityGroup','CasePriorityHidden',this)">Low</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Origin</label>
+            <div class="origin-group" id="originGroup">
+              <button type="button" class="origin-btn selected" data-val="0" onclick="selectOrigin(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>None
+              </button>
+              <button type="button" class="origin-btn" data-val="1" onclick="selectOrigin(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email
+              </button>
+              <button type="button" class="origin-btn" data-val="2" onclick="selectOrigin(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Web
+              </button>
+              <button type="button" class="origin-btn" data-val="3" onclick="selectOrigin(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.61 4.9 2 2 0 0 1 3.58 2.72h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Phone
+              </button>
+              <button type="button" class="origin-btn" data-val="4" onclick="selectOrigin(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>Fax
+              </button>
+              <button type="button" class="origin-btn" data-val="5" onclick="selectOrigin(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Meeting
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-div"></div>
+
+      <!-- Section: Classification -->
+      <div class="section">
+        <div class="section-title">Classification</div>
+        <div class="g2">
+          <div class="field">
+            <label for="CaseSolutionCategory">Category</label>
+            <select id="CaseSolutionCategory" name="CaseSolutionCategory">
+<option value="0">None</option>
+            <option value="3031">Underwriting</option>
+            <option value="3763">ActivityTypeID</option>
+            <option value="3834">premium</option>
+            <option value="3835">mail</option>
+            <option value="3836">auto</option>
+            <option value="3837">auto debit</option>
+            <option value="3838">mailroom</option>
+            <option value="3839">Premium Reminder Not Received</option>
+            <option value="3840">Premium Reminder Not Received</option>
+            <option value="3841">CS</option>
+            <option value="3842">cs</option>
+            <option value="3569">ag</option>
+            <option value="3366">agency</option>
+            <option value="3561">Agency</option>
+            <option value="3563">agency</option>
+            <option value="3762">agency</option>
+            <option value="3760">Agent Meeting Required</option>
+            <option value="3761">Agent Meeting Required</option>
+            <option value="3785">Auto Debit</option>
+            <option value="3642">Banca - Scrutiny</option>
+            <option value="3741">cs</option>
+            <option value="3742">cs</option>
+            <option value="3592">Digital</option>
+            <option value="973">EmailBot</option>
+            <option value="3766">fee</option>
+            <option value="3779">Freelook Inquiry</option>
+            <option value="3782">Freelook retained with plan change</option>
+            <option value="3388">mail</option>
+            <option value="3389">mailroom</option>
+            <option value="3570">mis</option>
+            <option value="3800">policy</option>
+            <option value="3390">policy pack</option>
+            <option value="3799">Policy Retention</option>
+            <option value="3391">pos</option>
+            <option value="3657">pos</option>
+            <option value="3788">retention</option>
+            <option value="3789">Surrender</option>
+            <option value="3798">Surrender</option>
+            <option value="3797">surrender follow up</option>
+            <option value="3776">Surrender Inquiry</option>
+            <option value="3585">te</option>
+            <option value="3562">tel</option>
+            <option value="3767">waiver</option>
+            <option value="3311">claims</option>
+            <option value="3312">claims</option>
+            <option value="3373">cs</option>
+            <option value="3304">marketing</option>
+            <option value="3307">marketing</option>
+            <option value="3367">marketing</option>
+            <option value="3368">marketing</option>
+            <option value="3299">PAN</option>
+            <option value="3369">Policy</option>
+            <option value="3332">pos</option>
+            <option value="3301">POS Request</option>
+            <option value="1088">Prospect</option>
+            <option value="3309">recon</option>
+            <option value="3310">reconsideration of Claim Amount</option>
+            <option value="3294">Renewal and Retention</option>
+            <option value="3280">abc</option>
+            <option value="1110">Agent termination less than 5 years</option>
+            <option value="1054">Claims Litigation</option>
+            <option value="1098">Details found incorrect</option>
+            <option value="1095">Disconnected Call</option>
+            <option value="1101">General query</option>
+            <option value="1121">IRDA Complaint</option>
+            <option value="1092">Junk Call</option>
+            <option value="3289">Other Documents</option>
+            <option value="1037">Change in Premium Method to Direct Bill/Cash</option>
+            <option value="1035">Change in Premium Method to ECS</option>
+            <option value="3022">Non-Financial</option>
+            <option value="1024">Cover Continues</option>
+            <option value="1023">Cover Termination</option>
+            <option value="1020">PAN Update</option>
+            <option value="3017">Internet Sales</option>
+            <option value="1021">Surrender</option>
+            <option value="1022">TopUp</option>
+            <option value="3013">Enquiry</option>
+            <option value="3002">Cancellation</option>
+            <option value="3001">Agency</option>
+            <option value="3003">CAT</option>
+            <option value="3014">Field Ops</option>
+            <option value="3008">Claims Query</option>
+            <option value="3025">POS</option>
+            <option value="3028">Renewal</option>
+            <option value="3021">NB</option>
+            <option value="3020">Marketing</option>
+            <option value="7">Green Mail</option>
+            <option value="3018">IT</option>
+            <option value="3026">Products</option>
+            <option value="3009">Compalints</option>
+            <option value="3010">Complaints</option>
+            <option value="3012">ECS</option>
+            <option value="3029">Teleservicing</option>
+            <option value="370">Policy Change</option>
+            <option value="3019">Mailroom</option>
+            <option value="3006">Claims Complaints</option>
+            <option value="3027">Refunds</option>
+            <option value="3024">Poll Coll</option>
+            <option value="3023">Policy Administration</option>
+            <option value="3011">CS</option>
+            <option value="3015">Finance</option>
+            <option value="3030">Third Party</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="StatusCodeDisplay" style="display:none"></label>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /card-body -->
+  </div><!-- /card -->
+
+  <!-- Footer -->
+  <div class="form-footer">
+    <p class="req-note"><span>*</span> Required fields must be completed before submitting.</p>
+    <button type="reset" class="btn-reset" onclick="resetForm()">Reset</button>
+    <button type="submit" class="btn-submit" onclick="return IsValidForm()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Submit Case
+    </button>
+  </div>
+
+</form>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+const cache = {};
+function cacheOpts(id) {
+  const sel = document.getElementById(id);
+  cache[id] = Array.from(sel.options).map(o => ({v: o.value, t: o.text}));
+}
+cacheOpts('Product');
+cacheOpts('Territory');
+
+function filterSel(selId, searchId, countId) {
+  const q = document.getElementById(searchId).value.toLowerCase().trim();
+  const sel = document.getElementById(selId);
+  const cur = sel.value;
+  const all = cache[selId];
+  const filtered = q ? all.filter(o => o.t.toLowerCase().includes(q)) : all;
+  sel.innerHTML = filtered.map(o => `<option value="${o.v}"${o.v===cur?' selected':''}>${o.t}</option>`).join('');
+  const cnt = document.getElementById(countId);
+  if(cnt) cnt.textContent = filtered.length + ' option' + (filtered.length!==1?'s':'') + (q?' match':'');
+}
+
+function UpdateProductName() {
+  const s = document.getElementById('Product');
+  document.getElementById('ProductName').value = s.options[s.selectedIndex]?.text || '';
+}
+function UpdateTerritoryName() {
+  const s = document.getElementById('Territory');
+  document.getElementById('TerritoryName').value = s.options[s.selectedIndex]?.text || '';
+}
+
+function selectPill(groupId, hiddenId, btn) {
+  document.querySelectorAll('#'+groupId+' .pill').forEach(p => p.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById(hiddenId).value = btn.dataset.val;
+}
+
+function selectOrigin(btn) {
+  document.querySelectorAll('#originGroup .origin-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('CaseOriginHidden').value = btn.dataset.val;
+}
+
+function IsValidForm() {
+  let ok = true;
+  ['Subject','Company'].forEach(id => {
+    const el = document.getElementById(id);
+    const wrap = document.getElementById('f-'+id);
+    if(!el || !el.value.trim()) {
+      if(wrap) wrap.classList.add('error');
+      ok = false;
+    } else {
+      if(wrap) wrap.classList.remove('error');
+    }
+  });
+  if(!ok) {
+    showToast('Please fill in all required fields.');
+    document.getElementById('Subject').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  return ok;
+}
+
+['Subject','Company'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('input', () => {
+    const wrap = document.getElementById('f-'+id);
+    if(wrap && el.value.trim()) wrap.classList.remove('error');
+  });
+});
+
+function resetForm() {
+  document.querySelectorAll('.field.error').forEach(f => f.classList.remove('error'));
+  document.querySelectorAll('#priorityGroup .pill').forEach(p => p.classList.remove('selected'));
+  document.querySelector('#priorityGroup [data-val="0"]').classList.add('selected');
+  document.getElementById('CasePriorityHidden').value = '0';
+  document.querySelectorAll('#originGroup .origin-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector('#originGroup [data-val="0"]').classList.add('selected');
+  document.getElementById('CaseOriginHidden').value = '0';
+  document.getElementById('productSearch').value='';
+  document.getElementById('territorySearch').value='';
+  filterSel('Product','productSearch','pCount');
+  filterSel('Territory','territorySearch','tCount');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
